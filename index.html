@@ -171,6 +171,61 @@
       line-height: 1.5;
     }
 
+    .item-deduccion {
+      margin-bottom: 10px;
+    }
+
+    .check-deduccion {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .check-deduccion input[type="checkbox"] {
+      width: auto;
+      margin-top: 4px;
+      transform: scale(1.1);
+      flex-shrink: 0;
+    }
+
+    .check-deduccion span {
+      text-align: justify;
+      line-height: 1.4;
+    }
+
+    .descripcion-deduccion {
+      margin-left: 28px;
+      margin-top: 4px;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: justify;
+      color: #555;
+    }
+
+    .nota-campo {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #555;
+      line-height: 1.4;
+    }
+
+    .texto-opcional {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: #666;
+    }
+
+    .btn-mini {
+      background: #e8f5e9;
+      color: #1b5e20;
+      border: 1px solid #a5d6a7;
+      padding: 10px 14px;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
     @media (max-width: 700px) {
       .fila {
         grid-template-columns: 1fr;
@@ -183,36 +238,7 @@
       .contenedor {
         padding: 20px;
       }
-    }.item-deduccion {
-  margin-bottom: 10px;
-}
-
-.check-deduccion {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  cursor: pointer;
-}
-
-.check-deduccion input[type="checkbox"] {
-  width: auto;
-  margin-top: 4px;
-  transform: scale(1.1);
-  flex-shrink: 0;
-}
-
-.check-deduccion span {
-  text-align: justify;
-  line-height: 1.4;
-}
-.descripcion-deduccion {
-  margin-left: 28px;
-  margin-top: 4px;
-  font-size: 14px;
-  line-height: 1.5;
-  text-align: justify;
-  color: #555;
-}
+    }
   </style>
 </head>
 <body>
@@ -229,47 +255,60 @@
         <input type="text" id="nombre" name="nombre">
 
         <div class="fila">
-  <div>
-    <label for="tipoDocumento">¿Tipo de documento?</label>
-    <select id="tipoDocumento" name="tipoDocumento" onchange="actualizarCamposDocumento()">
-      <option value="">Seleccione</option>
-      <option value="dni">D.N.I.</option>
-      <option value="nie">N.I.E.</option>
-    </select>
-  </div>
-  <div>
-    <label for="fechaNacimiento">Fecha de nacimiento</label>
-    <input type="date" id="fechaNacimiento" name="fechaNacimiento">
-  </div>
-</div>
+          <div>
+            <label for="tipoDocumento">¿Tipo de documento?</label>
+            <select id="tipoDocumento" name="tipoDocumento" onchange="actualizarCamposDocumento()">
+              <option value="">Seleccione</option>
+              <option value="dni">D.N.I.</option>
+              <option value="nie">N.I.E.</option>
+            </select>
+          </div>
+          <div>
+            <label for="fechaNacimiento">Fecha de nacimiento</label>
+            <input type="date" id="fechaNacimiento" name="fechaNacimiento">
+          </div>
+        </div>
 
-<div id="datosDocumento" class="subbloque" style="display:none;">
-  <div id="bloqueDNI" style="display:none;">
-    <label for="dni">Número de D.N.I.</label>
-    <input type="text" id="dni" name="dni" maxlength="9" placeholder="12345678A">
+        <div id="datosDocumento" class="subbloque" style="display:none;">
+          <div id="bloqueDNI" style="display:none;">
+            <label for="dni">Número de D.N.I.</label>
+            <input
+              type="text"
+              id="dni"
+              name="dni"
+              maxlength="9"
+              placeholder="12345678A"
+              pattern="^[0-9]{8}[A-Za-z]$"
+              title="El D.N.I. debe contener 8 números seguidos de una letra. Ejemplo: 12345678A">
+          </div>
 
-    <label for="fechaValidezDNI">Fecha de validez</label>
-    <input type="date" id="fechaValidezDNI" name="fechaValidezDNI">
-  </div>
+          <div id="bloqueNIE" style="display:none;">
+            <label for="nie">Número de N.I.E.</label>
+            <input
+              type="text"
+              id="nie"
+              name="nie"
+              maxlength="9"
+              placeholder="X1234567L"
+              pattern="^[XYZxyz][0-9]{7}[A-Za-z]$"
+              title="El N.I.E. debe comenzar por X, Y o Z, seguido de 7 números y terminar en una letra. Ejemplo: X1234567L">
 
-  <div id="bloqueNIE" style="display:none;">
-    <label for="nie">Número de N.I.E.</label>
-    <input type="text" id="nie" name="nie" maxlength="10" placeholder="X1234567L">
+            <label for="codigoSoporteNIE">Código de soporte</label>
+            <input type="text" id="codigoSoporteNIE" name="codigoSoporteNIE" placeholder="Ejemplo: C12345678">
+          </div>
+        </div>
 
-    <label for="codigoSoporteNIE">Código de soporte</label>
-    <input type="text" id="codigoSoporteNIE" name="codigoSoporteNIE" placeholder="Ejemplo: C12345678">
-  </div>
-</div>
-<div class="fila">
-  <div>
-    <label for="telefono">Teléfono</label>
-    <input type="tel" id="telefono" name="telefono" placeholder="Ejemplo: 600123123">
-  </div>
-  <div>
-    <label for="email">Correo electrónico</label>
-    <input type="email" id="email" name="email" placeholder="Ejemplo: cliente@email.com">
-  </div>
-</div>
+        <div class="fila">
+          <div>
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="Ejemplo: 600123123">
+          </div>
+          <div>
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" placeholder="Ejemplo: cliente@email.com">
+          </div>
+        </div>
+
         <label for="comunidadAutonoma">¿En qué comunidad autónoma ha vivido por un período superior a 183 días?</label>
         <select id="comunidadAutonoma" name="comunidadAutonoma">
           <option value="">Seleccione</option>
@@ -293,6 +332,35 @@
           <option value="Ceuta">Ceuta</option>
           <option value="Melilla">Melilla</option>
         </select>
+      </div>
+
+      <div class="bloque">
+        <h2 class="titulo-bloque">Situación laboral</h2>
+
+        <label for="desempleado6Meses">¿Ha estado desempleado por un período igual o superior a 6 meses en el ejercicio 2025?</label>
+        <select id="desempleado6Meses" name="desempleado6Meses">
+          <option value="">Seleccione</option>
+          <option value="si">Sí</option>
+          <option value="no">No</option>
+        </select>
+
+        <label for="afiliadoSindicato">¿Está afiliado a algún sindicato?</label>
+        <select id="afiliadoSindicato" name="afiliadoSindicato">
+          <option value="">Seleccione</option>
+          <option value="si">Sí</option>
+          <option value="no">No</option>
+        </select>
+
+        <div id="datosCuotaSindical" class="subbloque" style="display:none;">
+          <div class="fila">
+            <div>
+              <label for="cuotaSindical">¿Cuánto pagó por cuota sindical en el ejercicio 2025?</label>
+            </div>
+            <div>
+              <input type="number" id="cuotaSindical" name="cuotaSindical" min="0" step="0.01" placeholder="Ejemplo: 120.00">
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="bloque">
@@ -323,14 +391,14 @@
         </select>
       </div>
 
-     <div class="bloque">
-  <h2 class="titulo-bloque">Deducciones autonómicas</h2>
+      <div class="bloque">
+        <h2 class="titulo-bloque">Deducciones autonómicas</h2>
 
-  <div id="deduccionesAutonomicasContenedor" class="subbloque" style="display:none;">
-    <p id="textoComunidadDeducciones" class="texto-deduccion"></p>
-    <div id="listaDeducciones" class="subbloque" style="display:none;"></div>
-  </div>
-</div>
+        <div id="deduccionesAutonomicasContenedor" class="subbloque" style="display:none;">
+          <p id="textoComunidadDeducciones" class="texto-deduccion"></p>
+          <div id="listaDeducciones" class="subbloque" style="display:none;"></div>
+        </div>
+      </div>
 
       <div class="bloque">
         <h2 class="titulo-bloque">Familia numerosa</h2>
@@ -391,42 +459,98 @@
       <div class="bloque">
         <h2 class="titulo-bloque">Vivienda habitual</h2>
 
-        <label for="viviendaHabitual">¿Tiene vivienda habitual en propiedad?</label>
-        <select id="viviendaHabitual" name="viviendaHabitual">
+        <label for="regimenTenenciaVivienda">¿Cuál es el régimen de tenencia de su vivienda habitual?</label>
+        <select id="regimenTenenciaVivienda" name="regimenTenenciaVivienda">
           <option value="">Seleccione</option>
-          <option value="si">Sí</option>
-          <option value="no">No</option>
+          <option value="propia">Propia</option>
+          <option value="arrendada">Arrendada</option>
+          <option value="familiar">De un familiar</option>
         </select>
 
-        <div id="datosVivienda" class="subbloque" style="display:none;">
-          <label for="fechaVivienda">Fecha de adquisición</label>
-          <input type="date" id="fechaVivienda" name="fechaVivienda">
-
-          <label for="importeVivienda">Importe invertido en el año (€)</label>
-          <input type="number" id="importeVivienda" name="importeVivienda" min="0" step="0.01">
-
-          <label for="menor35">¿Es menor de 35 años?</label>
-          <select id="menor35" name="menor35">
+        <div id="datosViviendaPropia" class="subbloque" style="display:none;">
+          <label for="tieneHipoteca">¿Tiene hipoteca?</label>
+          <select id="tieneHipoteca" name="tieneHipoteca">
             <option value="">Seleccione</option>
             <option value="si">Sí</option>
             <option value="no">No</option>
           </select>
 
-          <label for="zonaRural">¿La vivienda está en zona rural?</label>
-          <select id="zonaRural" name="zonaRural">
-            <option value="">Seleccione</option>
-            <option value="si">Sí</option>
-            <option value="no">No</option>
-          </select>
+          <div id="datosHipoteca" class="subbloque" style="display:none;">
+            <label for="seguroVidaHipoteca">¿Tiene seguro de vida vinculado a la hipoteca?</label>
+            <select id="seguroVidaHipoteca" name="seguroVidaHipoteca">
+              <option value="">Seleccione</option>
+              <option value="si">Sí</option>
+              <option value="no">No</option>
+            </select>
+
+            <div id="datosSeguroVidaHipoteca" class="subbloque" style="display:none;">
+              <label for="importeSeguroVidaHipoteca">¿Cuánto pagó por el seguro de vida en el ejercicio 2025?</label>
+              <input type="number" id="importeSeguroVidaHipoteca" name="importeSeguroVidaHipoteca" min="0" step="0.01" placeholder="Ejemplo: 250.00">
+            </div>
+
+            <label for="seguroHogarHipoteca">¿Tiene seguro de hogar vinculado a la hipoteca?</label>
+            <select id="seguroHogarHipoteca" name="seguroHogarHipoteca">
+              <option value="">Seleccione</option>
+              <option value="si">Sí</option>
+              <option value="no">No</option>
+            </select>
+
+            <div id="datosSeguroHogarHipoteca" class="subbloque" style="display:none;">
+              <label for="importeSeguroHogarHipoteca">¿Cuánto pagó por el seguro de hogar en el ejercicio 2025?</label>
+              <input type="number" id="importeSeguroHogarHipoteca" name="importeSeguroHogarHipoteca" min="0" step="0.01" placeholder="Ejemplo: 180.00">
+            </div>
+          </div>
+        </div>
+
+        <div id="datosViviendaArrendada" class="subbloque" style="display:none;">
+          <div class="subbloque">
+            <label for="nombrePropietario1">Nombre y apellidos del propietario/a 1</label>
+            <input type="text" id="nombrePropietario1" name="nombrePropietario1">
+
+            <label for="dniPropietario1">DNI/NIE del propietario/a 1</label>
+            <input
+              type="text"
+              id="dniPropietario1"
+              name="dniPropietario1"
+              placeholder="Ejemplo: 12345678A o X1234567L"
+              pattern="(^[0-9]{8}[A-Za-z]$)|(^[XYZxyz][0-9]{7}[A-Za-z]$)"
+              title="Introduzca un D.N.I. válido (12345678A) o un N.I.E. válido (X1234567L).">
+          </div>
+
+          <button type="button" id="btnMostrarPropietario2" class="btn-mini">Añadir segundo propietario/a</button>
+
+          <div id="bloquePropietario2" class="subbloque" style="display:none;">
+            <p class="texto-opcional">Este bloque es opcional. Solo rellénelo si existen dos propietarios.</p>
+
+            <label for="nombrePropietario2">Nombre y apellidos del propietario/a 2</label>
+            <input type="text" id="nombrePropietario2" name="nombrePropietario2">
+
+            <label for="dniPropietario2">DNI/NIE del propietario/a 2</label>
+            <input
+              type="text"
+              id="dniPropietario2"
+              name="dniPropietario2"
+              placeholder="Ejemplo: 12345678A o X1234567L"
+              pattern="(^[0-9]{8}[A-Za-z]$)|(^[XYZxyz][0-9]{7}[A-Za-z]$)"
+              title="Introduzca un D.N.I. válido (12345678A) o un N.I.E. válido (X1234567L).">
+          </div>
+
+          <label for="importeAlquiler2025">¿Cuánto pagó en el ejercicio 2025?</label>
+          <input type="number" id="importeAlquiler2025" name="importeAlquiler2025" min="0" step="0.01" placeholder="Ejemplo: 7200.00">
+
+          <div class="nota-campo">
+            * Deberá sumar el importe pagado mensualmente durante todo el año.
+          </div>
         </div>
       </div>
 
       <div class="aviso-legal">
+        <p style="font-size:13px; color:#555; margin-top:10px;">
+          Este formulario tiene carácter meramente informativo y no constituye una simulación ni confección de la declaración del IRPF.
+          El asesor fiscal contactará posteriormente para recabar la información necesaria y realizar un análisis completo conforme a la normativa vigente.
+        </p>
 
-          <p style="font-size:13px; color:#555; margin-top:10px;">
-  Este formulario tiene carácter meramente informativo y no constituye una simulación ni confección de la declaración del IRPF. 
-  El asesor fiscal contactará posteriormente para recabar la información necesaria y realizar un análisis completo conforme a la normativa vigente.
-</p>
+        <p>
           La autoliquidación del Impuesto sobre la Renta de las Personas Físicas (IRPF) se confeccionará sobre la base de la información suministrada por el usuario a través del presente formulario. Al hacer clic en el botón “Enviar” o “Ver resumen”, el usuario declara y certifica que los datos facilitados son veraces, completos y exactos, asumiendo la responsabilidad derivada de su inexactitud o falsedad.
         </p>
 
@@ -436,24 +560,27 @@
         </label>
       </div>
 
-<div class="botones">
+      <div class="botones">
         <button type="button" class="btn-principal" onclick="mostrarResumen()">Ver resumen</button>
         <button type="button" id="btnEnviar" class="btn-principal" style="display:none;" onclick="enviarFormulario()">Enviar</button>
         <button type="reset" class="btn-secundario">Limpiar formulario</button>
       </div>
+
       <div id="resultado"></div>
 
     </form>
   </div>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script>
     const EMAILJS_PUBLIC_KEY = "jHr8uGVOfApDCKCum";
-const EMAILJS_SERVICE_ID = "service_vvlufit";
-const EMAILJS_TEMPLATE_ID = "template_5n3hcik";
+    const EMAILJS_SERVICE_ID = "service_vvlufit";
+    const EMAILJS_TEMPLATE_ID = "template_5n3hcik";
 
-emailjs.init({
-  publicKey: EMAILJS_PUBLIC_KEY
-});
+    emailjs.init({
+      publicKey: EMAILJS_PUBLIC_KEY
+    });
+
     function renumerarBloques() {
       const titulos = document.querySelectorAll(".titulo-bloque");
       titulos.forEach((titulo, index) => {
@@ -477,6 +604,25 @@ emailjs.init({
       return el ? el.value : "";
     }
 
+    function textoSiNo(valor) {
+      if (valor === "si") return "Sí";
+      if (valor === "no") return "No";
+      return valor;
+    }
+
+    function textoTipoDocumento(valor) {
+      if (valor === "dni") return "D.N.I.";
+      if (valor === "nie") return "N.I.E.";
+      return valor;
+    }
+
+    function textoRegimenVivienda(valor) {
+      if (valor === "propia") return "Propia";
+      if (valor === "arrendada") return "Arrendada";
+      if (valor === "familiar") return "De un familiar";
+      return valor;
+    }
+
     function mostrarConyugeSegunEstadoCivil() {
       const estadoCivil = document.getElementById("estadoCivil");
       const datosConyuge = document.getElementById("datosConyuge");
@@ -484,34 +630,103 @@ emailjs.init({
       estadoCivil.addEventListener("change", function() {
         datosConyuge.style.display = this.value === "casado" ? "block" : "none";
       });
-    }function actualizarCamposDocumento() {
-  const tipoDocumento = document.getElementById("tipoDocumento").value;
-  const datosDocumento = document.getElementById("datosDocumento");
-  const bloqueDNI = document.getElementById("bloqueDNI");
-  const bloqueNIE = document.getElementById("bloqueNIE");
+    }
 
-  datosDocumento.style.display = "none";
-  bloqueDNI.style.display = "none";
-  bloqueNIE.style.display = "none";
+    function actualizarCamposDocumento() {
+      const tipoDocumento = document.getElementById("tipoDocumento").value;
+      const datosDocumento = document.getElementById("datosDocumento");
+      const bloqueDNI = document.getElementById("bloqueDNI");
+      const bloqueNIE = document.getElementById("bloqueNIE");
 
-  if (tipoDocumento === "dni") {
-    datosDocumento.style.display = "block";
-    bloqueDNI.style.display = "block";
-  } else if (tipoDocumento === "nie") {
-    datosDocumento.style.display = "block";
-    bloqueNIE.style.display = "block";
-  }
-}
-function obtenerDeduccionesSeleccionadas() {
-  const checks = document.querySelectorAll('input[name="deduccionesSeleccionadas"]:checked');
-  const seleccionadas = [];
+      datosDocumento.style.display = "none";
+      bloqueDNI.style.display = "none";
+      bloqueNIE.style.display = "none";
 
-  checks.forEach(function(check) {
-    seleccionadas.push(check.value);
-  });
+      if (tipoDocumento === "dni") {
+        datosDocumento.style.display = "block";
+        bloqueDNI.style.display = "block";
+      } else if (tipoDocumento === "nie") {
+        datosDocumento.style.display = "block";
+        bloqueNIE.style.display = "block";
+      }
+    }
 
-  return seleccionadas;
-}
+    function obtenerDeduccionesSeleccionadas() {
+      const checks = document.querySelectorAll('input[name="deduccionesSeleccionadas"]:checked');
+      const seleccionadas = [];
+
+      checks.forEach(function(check) {
+        seleccionadas.push(check.value);
+      });
+
+      return seleccionadas;
+    }
+
+    function configurarViviendaHabitual() {
+      const regimen = document.getElementById("regimenTenenciaVivienda");
+      const bloquePropia = document.getElementById("datosViviendaPropia");
+      const bloqueArrendada = document.getElementById("datosViviendaArrendada");
+
+      const hipoteca = document.getElementById("tieneHipoteca");
+      const bloqueHipoteca = document.getElementById("datosHipoteca");
+
+      const seguroVida = document.getElementById("seguroVidaHipoteca");
+      const bloqueSeguroVida = document.getElementById("datosSeguroVidaHipoteca");
+
+      const seguroHogar = document.getElementById("seguroHogarHipoteca");
+      const bloqueSeguroHogar = document.getElementById("datosSeguroHogarHipoteca");
+
+      function actualizarVivienda() {
+        bloquePropia.style.display = "none";
+        bloqueArrendada.style.display = "none";
+        bloqueHipoteca.style.display = "none";
+        bloqueSeguroVida.style.display = "none";
+        bloqueSeguroHogar.style.display = "none";
+
+        if (regimen.value === "propia") {
+          bloquePropia.style.display = "block";
+
+          if (hipoteca.value === "si") {
+            bloqueHipoteca.style.display = "block";
+
+            if (seguroVida.value === "si") {
+              bloqueSeguroVida.style.display = "block";
+            }
+
+            if (seguroHogar.value === "si") {
+              bloqueSeguroHogar.style.display = "block";
+            }
+          }
+        } else if (regimen.value === "arrendada") {
+          bloqueArrendada.style.display = "block";
+        }
+      }
+
+      regimen.addEventListener("change", actualizarVivienda);
+      hipoteca.addEventListener("change", actualizarVivienda);
+      seguroVida.addEventListener("change", actualizarVivienda);
+      seguroHogar.addEventListener("change", actualizarVivienda);
+
+      actualizarVivienda();
+    }
+
+    function configurarSegundoPropietario() {
+      const boton = document.getElementById("btnMostrarPropietario2");
+      const bloque = document.getElementById("bloquePropietario2");
+
+      boton.addEventListener("click", function() {
+        if (bloque.style.display === "none") {
+          bloque.style.display = "block";
+          boton.textContent = "Ocultar segundo propietario/a";
+        } else {
+          bloque.style.display = "none";
+          document.getElementById("nombrePropietario2").value = "";
+          document.getElementById("dniPropietario2").value = "";
+          boton.textContent = "Añadir segundo propietario/a";
+        }
+      });
+    }
+
     function mostrarResumen() {
       const declaracion = document.getElementById("declaracionResponsable");
 
@@ -525,20 +740,27 @@ function obtenerDeduccionesSeleccionadas() {
 
       resumen += "DATOS PERSONALES\n";
       resumen += "Nombre: " + valorTexto("nombre") + "\n";
-resumen += "Tipo de documento: " + valorTexto("tipoDocumento") + "\n";
+      resumen += "Tipo de documento: " + textoTipoDocumento(valorTexto("tipoDocumento")) + "\n";
 
-if (valorTexto("tipoDocumento") === "dni") {
-  resumen += "D.N.I.: " + valorTexto("dni") + "\n";
-  resumen += "Fecha de validez del D.N.I.: " + valorTexto("fechaValidezDNI") + "\n";
-} else if (valorTexto("tipoDocumento") === "nie") {
-  resumen += "N.I.E.: " + valorTexto("nie") + "\n";
-  resumen += "Código de soporte: " + valorTexto("codigoSoporteNIE") + "\n";
-}
+      if (valorTexto("tipoDocumento") === "dni") {
+        resumen += "D.N.I.: " + valorTexto("dni") + "\n";
+      } else if (valorTexto("tipoDocumento") === "nie") {
+        resumen += "N.I.E.: " + valorTexto("nie") + "\n";
+        resumen += "Código de soporte: " + valorTexto("codigoSoporteNIE") + "\n";
+      }
 
-resumen += "Fecha de nacimiento: " + valorTexto("fechaNacimiento") + "\n";
-resumen += "Teléfono: " + valorTexto("telefono") + "\n";
-resumen += "Correo electrónico: " + valorTexto("email") + "\n";
-resumen += "Comunidad Autónoma: " + valorTexto("comunidadAutonoma") + "\n\n";
+      resumen += "Fecha de nacimiento: " + valorTexto("fechaNacimiento") + "\n";
+      resumen += "Teléfono: " + valorTexto("telefono") + "\n";
+      resumen += "Correo electrónico: " + valorTexto("email") + "\n";
+      resumen += "Comunidad Autónoma: " + valorTexto("comunidadAutonoma") + "\n\n";
+
+      resumen += "SITUACIÓN LABORAL\n";
+      resumen += "Desempleado durante 6 meses o más en 2025: " + textoSiNo(valorTexto("desempleado6Meses")) + "\n";
+      resumen += "Afiliado a algún sindicato: " + textoSiNo(valorTexto("afiliadoSindicato")) + "\n";
+      if (valorTexto("afiliadoSindicato") === "si") {
+        resumen += "Cuota sindical pagada en 2025: " + valorTexto("cuotaSindical") + " €\n";
+      }
+      resumen += "\n";
 
       resumen += "SITUACIÓN FAMILIAR\n";
       resumen += "Estado civil: " + valorTexto("estadoCivil") + "\n";
@@ -549,7 +771,7 @@ resumen += "Comunidad Autónoma: " + valorTexto("comunidadAutonoma") + "\n\n";
       resumen += "Tributación: " + valorTexto("tributacion") + "\n";
 
       resumen += "FAMILIA NUMEROSA\n";
-      resumen += "Carnet: " + valorTexto("familiaNumerosa") + "\n";
+      resumen += "Carnet: " + textoSiNo(valorTexto("familiaNumerosa")) + "\n";
       if (valorTexto("familiaNumerosa") === "si") {
         resumen += "Tipo: " + valorTexto("tipoFamiliaNumerosa") + "\n";
         resumen += "Número de carnet: " + valorTexto("numeroCarnetFamiliaNumerosa") + "\n";
@@ -558,43 +780,64 @@ resumen += "Comunidad Autónoma: " + valorTexto("comunidadAutonoma") + "\n\n";
       resumen += "\n";
 
       resumen += "HIJOS\n";
-      resumen += "Tiene hijos: " + valorTexto("tieneHijos") + "\n";
+      resumen += "Tiene hijos: " + textoSiNo(valorTexto("tieneHijos")) + "\n";
       if (valorTexto("tieneHijos") === "si") {
         resumen += "Número de hijos: " + valorTexto("numeroHijos") + "\n";
-        resumen += "Menores de 25 años: " + valorTexto("hijosMenores25") + "\n";
-        resumen += "Hijos con discapacidad: " + valorTexto("hijosDiscapacidad") + "\n";
+        resumen += "Menores de 25 años: " + textoSiNo(valorTexto("hijosMenores25")) + "\n";
+        resumen += "Hijos con discapacidad: " + textoSiNo(valorTexto("hijosDiscapacidad")) + "\n";
       }
       resumen += "\n";
 
       resumen += "VIVIENDA HABITUAL\n";
-      resumen += "Tiene vivienda habitual en propiedad: " + valorTexto("viviendaHabitual") + "\n";
-      if (valorTexto("viviendaHabitual") === "si") {
-        resumen += "Fecha de adquisición: " + valorTexto("fechaVivienda") + "\n";
-        resumen += "Importe invertido en el año (€): " + valorTexto("importeVivienda") + "\n";
-        resumen += "Menor de 35 años: " + valorTexto("menor35") + "\n";
-        resumen += "Zona rural: " + valorTexto("zonaRural") + "\n";
+      resumen += "Régimen de tenencia: " + textoRegimenVivienda(valorTexto("regimenTenenciaVivienda")) + "\n";
+
+      if (valorTexto("regimenTenenciaVivienda") === "propia") {
+        resumen += "Tiene hipoteca: " + textoSiNo(valorTexto("tieneHipoteca")) + "\n";
+
+        if (valorTexto("tieneHipoteca") === "si") {
+          resumen += "Seguro de vida vinculado a la hipoteca: " + textoSiNo(valorTexto("seguroVidaHipoteca")) + "\n";
+          if (valorTexto("seguroVidaHipoteca") === "si") {
+            resumen += "Importe pagado por seguro de vida en 2025: " + valorTexto("importeSeguroVidaHipoteca") + " €\n";
+          }
+
+          resumen += "Seguro de hogar vinculado a la hipoteca: " + textoSiNo(valorTexto("seguroHogarHipoteca")) + "\n";
+          if (valorTexto("seguroHogarHipoteca") === "si") {
+            resumen += "Importe pagado por seguro de hogar en 2025: " + valorTexto("importeSeguroHogarHipoteca") + " €\n";
+          }
+        }
+      } else if (valorTexto("regimenTenenciaVivienda") === "arrendada") {
+        resumen += "Nombre y apellidos del propietario/a 1: " + valorTexto("nombrePropietario1") + "\n";
+        resumen += "DNI/NIE del propietario/a 1: " + valorTexto("dniPropietario1") + "\n";
+
+        if (valorTexto("nombrePropietario2") || valorTexto("dniPropietario2")) {
+          resumen += "Nombre y apellidos del propietario/a 2: " + valorTexto("nombrePropietario2") + "\n";
+          resumen += "DNI/NIE del propietario/a 2: " + valorTexto("dniPropietario2") + "\n";
+        }
+
+        resumen += "Importe pagado en el ejercicio 2025: " + valorTexto("importeAlquiler2025") + " €\n";
       }
       resumen += "\n";
 
       resumen += "DEDUCCIONES AUTONÓMICAS\n";
 
-const comunidadSeleccionada = valorTexto("comunidadAutonoma");
-const deduccionesSeleccionadas = obtenerDeduccionesSeleccionadas();
+      const comunidadSeleccionada = valorTexto("comunidadAutonoma");
+      const deduccionesSeleccionadas = obtenerDeduccionesSeleccionadas();
 
-if (comunidadSeleccionada === "") {
-  resumen += "No se ha seleccionado comunidad autónoma.\n";
-} else {
-  resumen += "Comunidad autónoma seleccionada: " + comunidadSeleccionada + "\n";
+      if (comunidadSeleccionada === "") {
+        resumen += "No se ha seleccionado comunidad autónoma.\n";
+      } else {
+        resumen += "Comunidad autónoma seleccionada: " + comunidadSeleccionada + "\n";
 
-  if (deduccionesSeleccionadas.length > 0) {
-    resumen += "Deducciones marcadas:\n";
-    deduccionesSeleccionadas.forEach(function(deduccion) {
-      resumen += "- " + deduccion + "\n";
-    });
-  } else {
-    resumen += "No se ha marcado ninguna deducción.\n";
-  }
-}
+        if (deduccionesSeleccionadas.length > 0) {
+          resumen += "Deducciones marcadas:\n";
+          deduccionesSeleccionadas.forEach(function(deduccion) {
+            resumen += "- " + deduccion + "\n";
+          });
+        } else {
+          resumen += "No se ha marcado ninguna deducción.\n";
+        }
+      }
+
       const resultado = document.getElementById("resultado");
       resultado.style.display = "block";
       resultado.textContent = resumen;
@@ -603,112 +846,158 @@ if (comunidadSeleccionada === "") {
     }
 
     function enviarFormulario() {
-  const declaracion = document.getElementById("declaracionResponsable");
+      const declaracion = document.getElementById("declaracionResponsable");
 
-  if (!declaracion.checked) {
-    alert("Debe declarar que la información facilitada es cierta, completa y exacta antes de enviar.");
-    declaracion.focus();
-    return;
-  }
+      if (!declaracion.checked) {
+        alert("Debe declarar que la información facilitada es cierta, completa y exacta antes de enviar.");
+        declaracion.focus();
+        return;
+      }
 
-  const tipoDocumento = valorTexto("tipoDocumento");
-  let documento = "";
-  let datoComplementarioDocumento = "";
+      const tipoDocumento = valorTexto("tipoDocumento");
+      let documento = "";
+      let datoComplementarioDocumento = "";
 
-  if (tipoDocumento === "dni") {
-    documento = valorTexto("dni");
-    datoComplementarioDocumento = "Fecha de validez del D.N.I.: " + valorTexto("fechaValidezDNI");
-  } else if (tipoDocumento === "nie") {
-    documento = valorTexto("nie");
-    datoComplementarioDocumento = "Código de soporte: " + valorTexto("codigoSoporteNIE");
-  }
+      if (tipoDocumento === "dni") {
+        documento = valorTexto("dni");
+      } else if (tipoDocumento === "nie") {
+        documento = valorTexto("nie");
+        datoComplementarioDocumento = "Código de soporte: " + valorTexto("codigoSoporteNIE");
+      }
 
-  const deduccionesSeleccionadas = obtenerDeduccionesSeleccionadas();
-  const deduccionesTexto = deduccionesSeleccionadas.length > 0
-    ? deduccionesSeleccionadas.map(d => "• " + d).join("\n")
-    : "No se ha marcado ninguna deducción.";
+      const deduccionesSeleccionadas = obtenerDeduccionesSeleccionadas();
+      const deduccionesTexto = deduccionesSeleccionadas.length > 0
+        ? deduccionesSeleccionadas.map(d => "• " + d).join("\n")
+        : "No se ha marcado ninguna deducción.";
 
-  let bloqueDatosPersonales = "";
-  bloqueDatosPersonales += "Nombre: " + valorTexto("nombre") + "\n";
-  bloqueDatosPersonales += "Tipo de documento: " + tipoDocumento.toUpperCase() + "\n";
-  bloqueDatosPersonales += "Documento: " + documento + "\n";
-  bloqueDatosPersonales += datoComplementarioDocumento + "\n";
- bloqueDatosPersonales += "Fecha de nacimiento: " + valorTexto("fechaNacimiento") + "\n";
-bloqueDatosPersonales += "Teléfono: " + valorTexto("telefono") + "\n";
-bloqueDatosPersonales += "Correo electrónico: " + valorTexto("email") + "\n";
-bloqueDatosPersonales += "Comunidad Autónoma: " + valorTexto("comunidadAutonoma");
+      let bloqueDatosPersonales = "";
+      bloqueDatosPersonales += "Nombre: " + valorTexto("nombre") + "\n";
+      bloqueDatosPersonales += "Tipo de documento: " + (tipoDocumento ? tipoDocumento.toUpperCase() : "") + "\n";
+      bloqueDatosPersonales += "Documento: " + documento + "\n";
+      if (datoComplementarioDocumento) {
+        bloqueDatosPersonales += datoComplementarioDocumento + "\n";
+      }
+      bloqueDatosPersonales += "Fecha de nacimiento: " + valorTexto("fechaNacimiento") + "\n";
+      bloqueDatosPersonales += "Teléfono: " + valorTexto("telefono") + "\n";
+      bloqueDatosPersonales += "Correo electrónico: " + valorTexto("email") + "\n";
+      bloqueDatosPersonales += "Comunidad Autónoma: " + valorTexto("comunidadAutonoma");
 
-  let bloqueSituacionFamiliar = "";
-  bloqueSituacionFamiliar += "Estado civil: " + valorTexto("estadoCivil") + "\n";
-  if (valorTexto("estadoCivil") === "casado") {
-    bloqueSituacionFamiliar += "Nombre del cónyuge: " + valorTexto("nombreConyuge") + "\n";
-    bloqueSituacionFamiliar += "NIF del cónyuge: " + valorTexto("nifConyuge") + "\n";
-  }
-  bloqueSituacionFamiliar += "Tipo de tributación: " + valorTexto("tributacion") + "\n\n";
+      let bloqueSituacionLaboral = "";
+      bloqueSituacionLaboral += "Desempleado durante 6 meses o más en 2025: " + textoSiNo(valorTexto("desempleado6Meses")) + "\n";
+      bloqueSituacionLaboral += "Afiliado a algún sindicato: " + textoSiNo(valorTexto("afiliadoSindicato")) + "\n";
+      if (valorTexto("afiliadoSindicato") === "si") {
+        bloqueSituacionLaboral += "Cuota sindical pagada en 2025: " + valorTexto("cuotaSindical") + " €";
+      }
 
-  bloqueSituacionFamiliar += "Familia numerosa: " + valorTexto("familiaNumerosa") + "\n";
-  if (valorTexto("familiaNumerosa") === "si") {
-    bloqueSituacionFamiliar += "Tipo de carnet: " + valorTexto("tipoFamiliaNumerosa") + "\n";
-    bloqueSituacionFamiliar += "Número de carnet: " + valorTexto("numeroCarnetFamiliaNumerosa") + "\n";
-    bloqueSituacionFamiliar += "Caducidad del carnet: " + valorTexto("caducidadCarnetFamiliaNumerosa") + "\n";
-  }
-  bloqueSituacionFamiliar += "\n";
+      let bloqueSituacionFamiliar = "";
+      bloqueSituacionFamiliar += "Estado civil: " + valorTexto("estadoCivil") + "\n";
+      if (valorTexto("estadoCivil") === "casado") {
+        bloqueSituacionFamiliar += "Nombre del cónyuge: " + valorTexto("nombreConyuge") + "\n";
+        bloqueSituacionFamiliar += "NIF del cónyuge: " + valorTexto("nifConyuge") + "\n";
+      }
+      bloqueSituacionFamiliar += "Tipo de tributación: " + valorTexto("tributacion") + "\n\n";
 
-  bloqueSituacionFamiliar += "Tiene hijos: " + valorTexto("tieneHijos") + "\n";
-  if (valorTexto("tieneHijos") === "si") {
-    bloqueSituacionFamiliar += "Número de hijos: " + valorTexto("numeroHijos") + "\n";
-    bloqueSituacionFamiliar += "Hijos menores de 25 años: " + valorTexto("hijosMenores25") + "\n";
-    bloqueSituacionFamiliar += "Hijos con discapacidad: " + valorTexto("hijosDiscapacidad");
-  }
+      bloqueSituacionFamiliar += "Familia numerosa: " + textoSiNo(valorTexto("familiaNumerosa")) + "\n";
+      if (valorTexto("familiaNumerosa") === "si") {
+        bloqueSituacionFamiliar += "Tipo de carnet: " + valorTexto("tipoFamiliaNumerosa") + "\n";
+        bloqueSituacionFamiliar += "Número de carnet: " + valorTexto("numeroCarnetFamiliaNumerosa") + "\n";
+        bloqueSituacionFamiliar += "Caducidad del carnet: " + valorTexto("caducidadCarnetFamiliaNumerosa") + "\n";
+      }
+      bloqueSituacionFamiliar += "\n";
 
-  let bloqueVivienda = "";
-  bloqueVivienda += "Tiene vivienda habitual en propiedad: " + valorTexto("viviendaHabitual") + "\n";
-  if (valorTexto("viviendaHabitual") === "si") {
-    bloqueVivienda += "Fecha de adquisición: " + valorTexto("fechaVivienda") + "\n";
-    bloqueVivienda += "Importe invertido en el año (€): " + valorTexto("importeVivienda") + "\n";
-    bloqueVivienda += "Menor de 35 años: " + valorTexto("menor35") + "\n";
-    bloqueVivienda += "Zona rural: " + valorTexto("zonaRural");
-  }
+      bloqueSituacionFamiliar += "Tiene hijos: " + textoSiNo(valorTexto("tieneHijos")) + "\n";
+      if (valorTexto("tieneHijos") === "si") {
+        bloqueSituacionFamiliar += "Número de hijos: " + valorTexto("numeroHijos") + "\n";
+        bloqueSituacionFamiliar += "Hijos menores de 25 años: " + textoSiNo(valorTexto("hijosMenores25")) + "\n";
+        bloqueSituacionFamiliar += "Hijos con discapacidad: " + textoSiNo(valorTexto("hijosDiscapacidad"));
+      }
 
-  let bloqueDeducciones = "";
-  bloqueDeducciones += "Comunidad autónoma seleccionada: " + valorTexto("comunidadAutonoma") + "\n";
-  bloqueDeducciones += "Deducciones marcadas:\n" + deduccionesTexto;
+      let bloqueVivienda = "";
+      bloqueVivienda += "Régimen de tenencia de la vivienda habitual: " + textoRegimenVivienda(valorTexto("regimenTenenciaVivienda")) + "\n";
 
-  const templateParams = {
-  nombre: valorTexto("nombre"),
-  tipo_documento: tipoDocumento ? tipoDocumento.toUpperCase() : "",
-  documento: documento,
-  fecha_nacimiento: valorTexto("fechaNacimiento"),
-  telefono: valorTexto("telefono"),
-  email: valorTexto("email"),
-  comunidad: valorTexto("comunidadAutonoma"),
+      if (valorTexto("regimenTenenciaVivienda") === "propia") {
+        bloqueVivienda += "Tiene hipoteca: " + textoSiNo(valorTexto("tieneHipoteca")) + "\n";
 
-  datos_personales: bloqueDatosPersonales,
-  situacion_familiar: bloqueSituacionFamiliar,
-  vivienda: bloqueVivienda,
-  deducciones: bloqueDeducciones
-};
+        if (valorTexto("tieneHipoteca") === "si") {
+          bloqueVivienda += "Seguro de vida vinculado a la hipoteca: " + textoSiNo(valorTexto("seguroVidaHipoteca")) + "\n";
+          if (valorTexto("seguroVidaHipoteca") === "si") {
+            bloqueVivienda += "Importe pagado por seguro de vida en 2025: " + valorTexto("importeSeguroVidaHipoteca") + " €\n";
+          }
 
-  emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
-    .then(function(response) {
-      alert("Formulario enviado correctamente. Revisaremos la información y contactaremos con el cliente.");
-      document.getElementById("btnEnviar").disabled = true;
-      console.log("SUCCESS!", response.status, response.text);
-    })
-    .catch(function(error) {
-      console.error("FAILED...", error);
-      alert("Hubo un error al enviar el formulario. Revise la configuración de EmailJS.");
-    });
-}
+          bloqueVivienda += "Seguro de hogar vinculado a la hipoteca: " + textoSiNo(valorTexto("seguroHogarHipoteca")) + "\n";
+          if (valorTexto("seguroHogarHipoteca") === "si") {
+            bloqueVivienda += "Importe pagado por seguro de hogar en 2025: " + valorTexto("importeSeguroHogarHipoteca") + " €\n";
+          }
+        }
+      } else if (valorTexto("regimenTenenciaVivienda") === "arrendada") {
+        bloqueVivienda += "Nombre y apellidos del propietario/a 1: " + valorTexto("nombrePropietario1") + "\n";
+        bloqueVivienda += "DNI/NIE del propietario/a 1: " + valorTexto("dniPropietario1") + "\n";
+
+        if (valorTexto("nombrePropietario2") || valorTexto("dniPropietario2")) {
+          bloqueVivienda += "Nombre y apellidos del propietario/a 2: " + valorTexto("nombrePropietario2") + "\n";
+          bloqueVivienda += "DNI/NIE del propietario/a 2: " + valorTexto("dniPropietario2") + "\n";
+        }
+
+        bloqueVivienda += "Importe pagado en el ejercicio 2025: " + valorTexto("importeAlquiler2025") + " €";
+      }
+
+      let bloqueDeducciones = "";
+      bloqueDeducciones += "Comunidad autónoma seleccionada: " + valorTexto("comunidadAutonoma") + "\n";
+      bloqueDeducciones += "Deducciones marcadas:\n" + deduccionesTexto;
+
+      const templateParams = {
+        nombre: valorTexto("nombre"),
+        tipo_documento: tipoDocumento ? tipoDocumento.toUpperCase() : "",
+        documento: documento,
+        fecha_nacimiento: valorTexto("fechaNacimiento"),
+        telefono: valorTexto("telefono"),
+        email: valorTexto("email"),
+        comunidad: valorTexto("comunidadAutonoma"),
+
+        datos_personales: bloqueDatosPersonales,
+        situacion_laboral: bloqueSituacionLaboral,
+        situacion_familiar: bloqueSituacionFamiliar,
+        vivienda: bloqueVivienda,
+        deducciones: bloqueDeducciones
+      };
+
+      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+        .then(function(response) {
+          alert("Formulario enviado correctamente. Revisaremos la información y contactaremos con el cliente.");
+          document.getElementById("btnEnviar").disabled = true;
+          console.log("SUCCESS!", response.status, response.text);
+        })
+        .catch(function(error) {
+          console.error("FAILED...", error);
+          alert("Hubo un error al enviar el formulario. Revise la configuración de EmailJS.");
+        });
+    }
 
     function resetearFormularioVisual() {
-  document.getElementById("datosConyuge").style.display = "none";
-  document.getElementById("datosFamiliaNumerosa").style.display = "none";
-  document.getElementById("datosHijos").style.display = "none";
-  document.getElementById("datosVivienda").style.display = "none";
-  document.getElementById("datosDocumento").style.display = "none";
-  document.getElementById("bloqueDNI").style.display = "none";
-  document.getElementById("bloqueNIE").style.display = "none";
+      document.getElementById("datosConyuge").style.display = "none";
+      document.getElementById("datosFamiliaNumerosa").style.display = "none";
+      document.getElementById("datosHijos").style.display = "none";
+      document.getElementById("datosDocumento").style.display = "none";
+      document.getElementById("bloqueDNI").style.display = "none";
+      document.getElementById("bloqueNIE").style.display = "none";
+      document.getElementById("datosCuotaSindical").style.display = "none";
+
+      document.getElementById("datosViviendaPropia").style.display = "none";
+      document.getElementById("datosHipoteca").style.display = "none";
+      document.getElementById("datosSeguroVidaHipoteca").style.display = "none";
+      document.getElementById("datosSeguroHogarHipoteca").style.display = "none";
+      document.getElementById("datosViviendaArrendada").style.display = "none";
+      document.getElementById("bloquePropietario2").style.display = "none";
+      document.getElementById("btnMostrarPropietario2").textContent = "Añadir segundo propietario/a";
+
+      const deduccionesContenedor = document.getElementById("deduccionesAutonomicasContenedor");
+      const listaDeducciones = document.getElementById("listaDeducciones");
+      const textoComunidad = document.getElementById("textoComunidadDeducciones");
+
+      deduccionesContenedor.style.display = "none";
+      listaDeducciones.style.display = "none";
+      listaDeducciones.innerHTML = "";
+      textoComunidad.textContent = "";
 
       const resultado = document.getElementById("resultado");
       resultado.style.display = "none";
@@ -717,1122 +1006,373 @@ bloqueDatosPersonales += "Comunidad Autónoma: " + valorTexto("comunidadAutonoma
       const btnEnviar = document.getElementById("btnEnviar");
       btnEnviar.style.display = "none";
       btnEnviar.disabled = false;
+
+      actualizarCamposDocumento();
+      renderizarDeducciones();
+      configurarEstadoInicialVivienda();
     }
-const DEDUCCIONES_POR_COMUNIDAD = {
-  "Canarias": [
-    {
-      titulo: "Por donaciones con finalidad ecológica",
-      descripcion: "Para cantidades donadas con destino a fines ecológicos en Canarias."
-    },
-    {
-      titulo: "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
-      descripcion: "Para donaciones destinadas a proteger o conservar el patrimonio histórico canario."
-    },
-    {
-      titulo: "Por donaciones y aportaciones para fines culturales, deportivos, investigación o docencia",
-      descripcion: "Para cantidades aportadas a actividades culturales, deportivas, de investigación o docencia."
-    },
-    {
-      titulo: "Por donaciones a entidades sin ánimo de lucro",
-      descripcion: "Para donativos realizados a entidades sin fines lucrativos que cumplan los requisitos."
-    },
-    {
-      titulo: "Por cantidades destinadas por sus titulares a la restauración, rehabilitación o reparación de bienes inmuebles declarados de interés cultural",
-      descripcion: "Para inversiones del titular en inmuebles declarados de interés cultural."
-    },
-    {
-      titulo: "Por gastos de estudios de educación superior",
-      descripcion: "Para determinados gastos vinculados a estudios superiores."
-    },
-    {
-      titulo: "Por gastos de estudios no superiores",
-      descripcion: "Para determinados gastos educativos no universitarios."
-    },
-    {
-      titulo: "Por trasladar la residencia habitual a otra isla del Archipiélago para realizar una actividad laboral por cuenta ajena o una actividad económica",
-      descripcion: "Para quienes cambian su residencia entre islas por motivos laborales o económicos."
-    },
-    {
-      titulo: "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
-      descripcion: "Para inversión en empresas nuevas o de reciente creación."
-    },
-    {
-      titulo: "Por nacimiento o adopción de hijos",
-      descripcion: "Para contribuyentes con hijos nacidos o adoptados en el ejercicio."
-    },
-    {
-      titulo: "Por contribuyentes con discapacidad y mayores de 65 años",
-      descripcion: "Para contribuyentes con discapacidad o de edad superior a 65 años, según requisitos."
-    },
-    {
-      titulo: "Por acogimiento de menores",
-      descripcion: "Para supuestos de acogimiento de menores."
-    },
-    {
-      titulo: "Por familias monoparentales",
-      descripcion: "Para contribuyentes que formen una unidad familiar monoparental."
-    },
-    {
-      titulo: "Por gastos de custodia en guarderías",
-      descripcion: "Para gastos de custodia de menores en guarderías o centros similares."
-    },
-    {
-      titulo: "Por familia numerosa",
-      descripcion: "Para contribuyentes que tengan reconocida la condición de familia numerosa."
-    },
-    {
-      titulo: "Por inversión en vivienda habitual",
-      descripcion: "Para determinadas cantidades invertidas en vivienda habitual."
-    },
-    {
-      titulo: "Por obras de rehabilitación energética de la vivienda habitual",
-      descripcion: "Para obras destinadas a mejorar la eficiencia energética de la vivienda habitual."
-    },
-    {
-      titulo: "Por obras de adecuación de la vivienda habitual por personas con discapacidad",
-      descripcion: "Para obras de adaptación de la vivienda habitual por razón de discapacidad."
-    },
-    {
-      titulo: "Por alquiler de vivienda habitual",
-      descripcion: "Para cantidades satisfechas por el alquiler de la vivienda habitual."
-    },
-    {
-      titulo: "Por arrendamiento de vivienda habitual vinculado a determinadas operaciones de dación en pago",
-      descripcion: "Para supuestos de alquiler vinculados a determinadas operaciones de dación en pago."
-    },
-    {
-      titulo: "Por gastos derivados de la adecuación de un inmueble con destino al arrendamiento como vivienda habitual",
-      descripcion: "Para gastos de adecuación de inmuebles destinados al alquiler como vivienda habitual."
-    },
-    {
-      titulo: "Por gastos en primas de seguros de crédito para cubrir impagos de rentas de arrendamientos de vivienda",
-      descripcion: "Para primas de seguros destinadas a cubrir impagos del arrendamiento."
-    },
-    {
-      titulo: "Por la puesta de viviendas en el mercado de arrendamiento de viviendas habituales",
-      descripcion: "Para fomentar la incorporación de viviendas al mercado del alquiler habitual."
-    },
-    {
-      titulo: "Por contribuyentes desempleados",
-      descripcion: "Para contribuyentes en situación de desempleo que cumplan los requisitos."
-    },
-    {
-      titulo: "Por gasto de enfermedad (general)",
-      descripcion: "Para determinados gastos de enfermedad admitidos por la normativa canaria."
-    },
-    {
-      titulo: "Por familiares dependientes con discapacidad",
-      descripcion: "Para contribuyentes con familiares dependientes con discapacidad."
-    },
-    {
-      titulo: "Por cuotas satisfechas a la Seguridad Social por la contratación de empleados o empleadas de hogar",
-      descripcion: "Para cuotas satisfechas por la contratación de personal del hogar."
+
+    const DEDUCCIONES_POR_COMUNIDAD = {
+      "Canarias": [
+        { titulo: "Por donaciones con finalidad ecológica", descripcion: "Para cantidades donadas con destino a fines ecológicos en Canarias." },
+        { titulo: "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias", descripcion: "Para donaciones destinadas a proteger o conservar el patrimonio histórico canario." },
+        { titulo: "Por donaciones y aportaciones para fines culturales, deportivos, investigación o docencia", descripcion: "Para cantidades aportadas a actividades culturales, deportivas, de investigación o docencia." },
+        { titulo: "Por donaciones a entidades sin ánimo de lucro", descripcion: "Para donativos realizados a entidades sin fines lucrativos que cumplan los requisitos." },
+        { titulo: "Por cantidades destinadas por sus titulares a la restauración, rehabilitación o reparación de bienes inmuebles declarados de interés cultural", descripcion: "Para inversiones del titular en inmuebles declarados de interés cultural." },
+        { titulo: "Por gastos de estudios de educación superior", descripcion: "Para determinados gastos vinculados a estudios superiores." },
+        { titulo: "Por gastos de estudios no superiores", descripcion: "Para determinados gastos educativos no universitarios." },
+        { titulo: "Por trasladar la residencia habitual a otra isla del Archipiélago para realizar una actividad laboral por cuenta ajena o una actividad económica", descripcion: "Para quienes cambian su residencia entre islas por motivos laborales o económicos." },
+        { titulo: "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación", descripcion: "Para inversión en empresas nuevas o de reciente creación." },
+        { titulo: "Por nacimiento o adopción de hijos", descripcion: "Para contribuyentes con hijos nacidos o adoptados en el ejercicio." },
+        { titulo: "Por contribuyentes con discapacidad y mayores de 65 años", descripcion: "Para contribuyentes con discapacidad o de edad superior a 65 años, según requisitos." },
+        { titulo: "Por acogimiento de menores", descripcion: "Para supuestos de acogimiento de menores." },
+        { titulo: "Por familias monoparentales", descripcion: "Para contribuyentes que formen una unidad familiar monoparental." },
+        { titulo: "Por gastos de custodia en guarderías", descripcion: "Para gastos de custodia de menores en guarderías o centros similares." },
+        { titulo: "Por familia numerosa", descripcion: "Para contribuyentes que tengan reconocida la condición de familia numerosa." },
+        { titulo: "Por inversión en vivienda habitual", descripcion: "Para determinadas cantidades invertidas en vivienda habitual." },
+        { titulo: "Por obras de rehabilitación energética de la vivienda habitual", descripcion: "Para obras destinadas a mejorar la eficiencia energética de la vivienda habitual." },
+        { titulo: "Por obras de adecuación de la vivienda habitual por personas con discapacidad", descripcion: "Para obras de adaptación de la vivienda habitual por razón de discapacidad." },
+        { titulo: "Por alquiler de vivienda habitual", descripcion: "Para cantidades satisfechas por el alquiler de la vivienda habitual." },
+        { titulo: "Por arrendamiento de vivienda habitual vinculado a determinadas operaciones de dación en pago", descripcion: "Para supuestos de alquiler vinculados a determinadas operaciones de dación en pago." },
+        { titulo: "Por gastos derivados de la adecuación de un inmueble con destino al arrendamiento como vivienda habitual", descripcion: "Para gastos de adecuación de inmuebles destinados al alquiler como vivienda habitual." },
+        { titulo: "Por gastos en primas de seguros de crédito para cubrir impagos de rentas de arrendamientos de vivienda", descripcion: "Para primas de seguros destinadas a cubrir impagos del arrendamiento." },
+        { titulo: "Por la puesta de viviendas en el mercado de arrendamiento de viviendas habituales", descripcion: "Para fomentar la incorporación de viviendas al mercado del alquiler habitual." },
+        { titulo: "Por contribuyentes desempleados", descripcion: "Para contribuyentes en situación de desempleo que cumplan los requisitos." },
+        { titulo: "Por gasto de enfermedad (general)", descripcion: "Para determinados gastos de enfermedad admitidos por la normativa canaria." },
+        { titulo: "Por familiares dependientes con discapacidad", descripcion: "Para contribuyentes con familiares dependientes con discapacidad." },
+        { titulo: "Por cuotas satisfechas a la Seguridad Social por la contratación de empleados o empleadas de hogar", descripcion: "Para cuotas satisfechas por la contratación de personal del hogar." }
+      ],
+      "Madrid": [
+        { titulo: "Por nacimiento o adopción de hijos", descripcion: "Para contribuyentes que hayan tenido hijos por nacimiento o adopción en el ejercicio." },
+        { titulo: "Por adopción internacional de niños", descripcion: "Para adopciones internacionales que cumplan los requisitos establecidos." },
+        { titulo: "Por acogimiento familiar de menores", descripcion: "Para supuestos de acogimiento familiar de menores." },
+        { titulo: "Por acogimiento no remunerado de mayores de 65 años y/o personas con discapacidad", descripcion: "Para quienes acojan sin remuneración a mayores de 65 años o personas con discapacidad." },
+        { titulo: "Por cuidado de ascendientes", descripcion: "Para contribuyentes que soporten el cuidado de ascendientes en las condiciones exigidas." },
+        { titulo: "Por arrendamiento de la vivienda habitual", descripcion: "Para cantidades satisfechas por el alquiler de la vivienda habitual." },
+        { titulo: "Por gastos derivados del arrendamiento de viviendas", descripcion: "Para determinados gastos vinculados al arrendamiento de viviendas." },
+        { titulo: "Por arrendamiento de viviendas vacías", descripcion: "Para fomentar el alquiler de viviendas vacías en los términos legales." },
+        { titulo: "Por donativos a fundaciones y clubes deportivos", descripcion: "Para donativos efectuados a fundaciones y clubes deportivos que cumplan los requisitos." },
+        { titulo: "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés", descripcion: "Para compensar el aumento del coste financiero de préstamos vinculados a la vivienda habitual." },
+        { titulo: "Por cambio de residencia a un municipio en riesgo de despoblación", descripcion: "Para contribuyentes que cambien su residencia a municipios madrileños en riesgo de despoblación." },
+        { titulo: "Por adquisición de vivienda habitual en municipios en riesgo de despoblación", descripcion: "Para adquisición de vivienda habitual en municipios con riesgo de despoblación." },
+        { titulo: "Por gastos educativos", descripcion: "Para determinados gastos educativos admitidos por la normativa autonómica." },
+        { titulo: "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad", descripcion: "Para gastos o situaciones vinculadas al cuidado de hijos pequeños, mayores dependientes o personas con discapacidad." },
+        { titulo: "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años", descripcion: "Para intereses satisfechos por jóvenes menores de 30 años por préstamos destinados a vivienda." },
+        { titulo: "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado", descripcion: "Para intereses de préstamos destinados a estudios universitarios y de posgrado." },
+        { titulo: "Por adquisición de vivienda habitual por nacimiento o adopción de hijos", descripcion: "Para adquisición de vivienda habitual motivada por nacimiento o adopción." },
+        { titulo: "Por la obtención de la condición de familia numerosa de categoría general o especial", descripcion: "Para contribuyentes que obtengan la condición de familia numerosa general o especial." },
+        { titulo: "Para familias con dos o más descendientes e ingresos reducidos", descripcion: "Para unidades familiares con dos o más descendientes y rentas reducidas." },
+        { titulo: "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación", descripcion: "Para inversión en empresas nuevas o de reciente creación." },
+        { titulo: "Para el fomento del autoempleo de jóvenes menores de 35 años", descripcion: "Para jóvenes menores de 35 años que inicien actividad por cuenta propia." },
+        { titulo: "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil", descripcion: "Para determinadas inversiones en entidades cotizadas en mercados de expansión." },
+        { titulo: "Por inversiones de nuevos contribuyentes procedentes del extranjero", descripcion: "Para nuevos contribuyentes llegados del extranjero que cumplan los requisitos." }
+      ],
+      "Andalucía": [
+        { titulo: "Por nacimiento, adopción o acogimiento familiar de menores", descripcion: "Para contribuyentes que tengan hijos por nacimiento, adopción o acogimiento." },
+        { titulo: "Por adopción internacional de menores", descripcion: "Para adopciones internacionales que cumplan los requisitos." },
+        { titulo: "Por familia numerosa", descripcion: "Para contribuyentes con título de familia numerosa." },
+        { titulo: "Por contribuyentes con discapacidad", descripcion: "Para contribuyentes con discapacidad en los términos establecidos." },
+        { titulo: "Por asistencia a personas con discapacidad", descripcion: "Para quienes convivan con personas con discapacidad y cumplan los requisitos." },
+        { titulo: "Por ayuda doméstica", descripcion: "Para gastos por contratación de empleados del hogar." },
+        { titulo: "Por inversión en vivienda habitual protegida", descripcion: "Para adquisición o rehabilitación de vivienda protegida." },
+        { titulo: "Por alquiler de vivienda habitual", descripcion: "Para cantidades satisfechas por alquiler de vivienda habitual." },
+        { titulo: "Por inversión en la adquisición de acciones y participaciones sociales", descripcion: "Para inversión en entidades nuevas o de reciente creación." },
+        { titulo: "Por donativos con finalidad ecológica", descripcion: "Para donaciones destinadas a la protección del medio ambiente." },
+        { titulo: "Por donativos a entidades sin ánimo de lucro", descripcion: "Para donativos realizados a entidades que cumplan los requisitos." },
+        { titulo: "Por gastos educativos", descripcion: "Para determinados gastos educativos admitidos por la normativa autonómica." },
+        { titulo: "Por traslado de residencia habitual", descripcion: "Para contribuyentes que cambien su residencia por motivos laborales." },
+        { titulo: "Por contribuyentes viudos", descripcion: "Para contribuyentes en situación de viudedad." },
+        { titulo: "Por gastos de defensa jurídica en procedimientos de despido", descripcion: "Para gastos derivados de defensa jurídica en despidos." }
+      ],
+      "Aragón": [
+        { titulo: "Por nacimiento o adopción del tercer hijo o sucesivos", descripcion: "Para contribuyentes que tengan el tercer hijo o siguientes." },
+        { titulo: "Por nacimiento o adopción de un hijo con discapacidad", descripcion: "Para supuestos de nacimiento o adopción de hijos con discapacidad." },
+        { titulo: "Por adopción internacional de niños", descripcion: "Para adopciones internacionales que cumplan los requisitos." },
+        { titulo: "Por cuidado de personas dependientes", descripcion: "Para contribuyentes que convivan con personas dependientes." },
+        { titulo: "Por acogimiento de personas mayores de 65 años", descripcion: "Para quienes acojan a mayores de 65 años en su domicilio." },
+        { titulo: "Por gastos de guardería de hijos menores de 3 años", descripcion: "Para gastos de custodia en guarderías." },
+        { titulo: "Por adquisición o rehabilitación de vivienda habitual en núcleos rurales", descripcion: "Para inversión en vivienda en zonas rurales." },
+        { titulo: "Por arrendamiento de vivienda habitual", descripcion: "Para cantidades satisfechas por alquiler de vivienda habitual." },
+        { titulo: "Por inversión en acciones o participaciones sociales", descripcion: "Para inversión en entidades nuevas o de reciente creación." },
+        { titulo: "Por donaciones con finalidad ecológica", descripcion: "Para donaciones destinadas a la protección del medio ambiente." },
+        { titulo: "Por donaciones a entidades sin ánimo de lucro", descripcion: "Para donativos a entidades que cumplan los requisitos." },
+        { titulo: "Por gastos de defensa jurídica de la relación laboral", descripcion: "Para gastos derivados de procedimientos laborales." },
+        { titulo: "Por gastos de formación", descripcion: "Para determinados gastos formativos vinculados al empleo." },
+        { titulo: "Por inversión en entidades de economía social", descripcion: "Para inversión en cooperativas u otras entidades de economía social." },
+        { titulo: "Por adquisición de vivienda habitual por víctimas de terrorismo", descripcion: "Para contribuyentes que cumplan esta condición específica." }
+      ],
+      "Asturias": [
+        { titulo: "Por acogimiento no remunerado de mayores de 65 años", descripcion: "Para contribuyentes que acojan en su domicilio a mayores de 65 años sin contraprestación." },
+        { titulo: "Por adquisición o adecuación de vivienda habitual para contribuyentes con discapacidad", descripcion: "Para inversión en vivienda habitual adaptada a personas con discapacidad." },
+        { titulo: "Por adquisición o rehabilitación de vivienda habitual en concejos en riesgo de despoblación", descripcion: "Para inversión en vivienda en zonas rurales o en riesgo de despoblación." },
+        { titulo: "Por arrendamiento de vivienda habitual", descripcion: "Para cantidades satisfechas por el alquiler de la vivienda habitual." },
+        { titulo: "Por gastos de descendientes en centros de cero a tres años", descripcion: "Para gastos de guardería o centros infantiles." },
+        { titulo: "Por adopción internacional de menores", descripcion: "Para adopciones internacionales que cumplan los requisitos." },
+        { titulo: "Por parto múltiple o por dos o más adopciones simultáneas", descripcion: "Para supuestos de nacimiento o adopción múltiple." },
+        { titulo: "Por familias monoparentales", descripcion: "Para contribuyentes que formen unidades familiares monoparentales." },
+        { titulo: "Por gastos de transporte público para residentes en zonas rurales", descripcion: "Para gastos de transporte en determinadas zonas con menor acceso a servicios." },
+        { titulo: "Por inversión en acciones o participaciones sociales de nuevas entidades", descripcion: "Para inversión en empresas nuevas o de reciente creación." },
+        { titulo: "Por donaciones con finalidad ecológica", descripcion: "Para donaciones destinadas a la protección del medio ambiente." },
+        { titulo: "Por gastos de formación", descripcion: "Para determinados gastos formativos vinculados al empleo." },
+        { titulo: "Por gastos de defensa jurídica en la relación laboral", descripcion: "Para gastos derivados de procedimientos laborales." },
+        { titulo: "Por contribuyentes jóvenes menores de 35 años", descripcion: "Para contribuyentes jóvenes que cumplan los requisitos establecidos." }
+      ],
+      "Illes Balears": [
+        { titulo: "Por arrendamiento de vivienda habitual", descripcion: "Para cantidades satisfechas por el alquiler de la vivienda habitual." },
+        { titulo: "Por gastos de adquisición de libros de texto", descripcion: "Para gastos en libros de texto de educación obligatoria." },
+        { titulo: "Por gastos de aprendizaje extraescolar de idiomas extranjeros", descripcion: "Para gastos destinados al aprendizaje de idiomas." },
+        { titulo: "Por gastos de estudios de educación superior fuera de la isla de residencia", descripcion: "Para estudios universitarios fuera de la isla de residencia habitual." },
+        { titulo: "Por gastos de guardería", descripcion: "Para gastos de custodia de hijos menores en guarderías o centros infantiles." },
+        { titulo: "Por conciliación de la vida familiar y laboral", descripcion: "Para contribuyentes que cumplan requisitos de conciliación." },
+        { titulo: "Por familias numerosas", descripcion: "Para contribuyentes que tengan reconocida la condición de familia numerosa." },
+        { titulo: "Por discapacidad del contribuyente o familiares", descripcion: "Para contribuyentes o familiares con discapacidad." },
+        { titulo: "Por donaciones a determinadas entidades", descripcion: "Para donativos a entidades que cumplan los requisitos establecidos." },
+        { titulo: "Por inversión en vivienda habitual", descripcion: "Para determinadas cantidades invertidas en vivienda habitual." },
+        { titulo: "Por inversión en acciones o participaciones sociales de nuevas entidades", descripcion: "Para inversión en empresas nuevas o de reciente creación." },
+        { titulo: "Por gastos de defensa jurídica de la relación laboral", descripcion: "Para gastos derivados de procedimientos laborales." }
+      ],
+      "Cantabria": [
+        { titulo: "Por arrendamiento de vivienda habitual por jóvenes, mayores y personas con discapacidad", descripcion: "Para contribuyentes que cumplan determinados requisitos de edad o discapacidad en el alquiler de vivienda habitual." },
+        { titulo: "Por cuidado de familiares", descripcion: "Para contribuyentes que convivan con ascendientes o descendientes en determinadas condiciones." },
+        { titulo: "Por acogimiento familiar de menores", descripcion: "Para contribuyentes que tengan menores en acogimiento familiar." },
+        { titulo: "Por nacimiento o adopción de hijos", descripcion: "Para contribuyentes que tengan hijos por nacimiento o adopción en el ejercicio." },
+        { titulo: "Por familias monoparentales", descripcion: "Para contribuyentes que formen unidades familiares monoparentales." },
+        { titulo: "Por gastos de guardería", descripcion: "Para gastos de custodia de hijos menores en guarderías o centros infantiles." },
+        { titulo: "Por gastos de enfermedad", descripcion: "Para determinados gastos médicos y sanitarios admitidos." },
+        { titulo: "Por inversión en la adquisición de acciones o participaciones sociales", descripcion: "Para inversión en entidades nuevas o de reciente creación." },
+        { titulo: "Por donaciones a fundaciones o entidades", descripcion: "Para donativos a entidades que cumplan los requisitos establecidos." },
+        { titulo: "Por gastos de defensa jurídica de la relación laboral", descripcion: "Para gastos derivados de procedimientos laborales." },
+        { titulo: "Por gastos de formación", descripcion: "Para determinados gastos formativos vinculados al empleo." }
+      ],
+      "Castilla-La Mancha": [
+        { titulo: "Por nacimiento o adopción de hijos", descripcion: "Para contribuyentes que tengan hijos por nacimiento o adopción en el ejercicio." },
+        { titulo: "Por familia numerosa", descripcion: "Para contribuyentes que tengan reconocida la condición de familia numerosa." },
+        { titulo: "Por familia monoparental", descripcion: "Para contribuyentes que formen unidades familiares monoparentales." },
+        { titulo: "Por cuidado de ascendientes", descripcion: "Para contribuyentes que convivan con ascendientes en determinadas condiciones." },
+        { titulo: "Por discapacidad del contribuyente o de ascendientes o descendientes", descripcion: "Para contribuyentes o familiares con discapacidad que cumplan los requisitos." },
+        { titulo: "Por gastos en guarderías o centros de educación infantil", descripcion: "Para gastos de custodia de hijos menores en centros autorizados." },
+        { titulo: "Por gastos de enseñanza de idiomas", descripcion: "Para gastos en formación en idiomas extranjeros." },
+        { titulo: "Por adquisición o rehabilitación de vivienda habitual por jóvenes", descripcion: "Para contribuyentes jóvenes que adquieran o rehabiliten su vivienda habitual." },
+        { titulo: "Por arrendamiento de vivienda habitual por menores de 36 años", descripcion: "Para cantidades satisfechas por alquiler por jóvenes." },
+        { titulo: "Por inversión en la adquisición de acciones o participaciones sociales", descripcion: "Para inversión en entidades nuevas o de reciente creación." },
+        { titulo: "Por donaciones con finalidad ecológica", descripcion: "Para donaciones destinadas a la protección del medio ambiente." },
+        { titulo: "Por donaciones a entidades sin ánimo de lucro", descripcion: "Para donativos a entidades que cumplan los requisitos." },
+        { titulo: "Por gastos de enfermedad", descripcion: "Para determinados gastos médicos y sanitarios admitidos." },
+        { titulo: "Por gastos de defensa jurídica de la relación laboral", descripcion: "Para gastos derivados de procedimientos laborales." },
+        { titulo: "Por traslado de residencia a zonas rurales", descripcion: "Para contribuyentes que trasladen su residencia a zonas en riesgo de despoblación." }
+      ],
+      "Castilla y León": [
+        { titulo: "Por nacimiento o adopción de hijos", descripcion: "Para contribuyentes que tengan hijos por nacimiento o adopción en el ejercicio." },
+        { titulo: "Por familia numerosa", descripcion: "Para contribuyentes que tengan reconocida la condición de familia numerosa." },
+        { titulo: "Por discapacidad del contribuyente o familiares", descripcion: "Para contribuyentes o familiares con discapacidad que cumplan los requisitos." },
+        { titulo: "Por cuidado de hijos menores", descripcion: "Para gastos o situaciones relacionadas con el cuidado de hijos." },
+        { titulo: "Por gastos de adopción", descripcion: "Para contribuyentes que hayan incurrido en gastos por adopción." },
+        { titulo: "Por acogimiento familiar de menores", descripcion: "Para contribuyentes que tengan menores en acogimiento familiar." },
+        { titulo: "Por cuidado de personas dependientes", descripcion: "Para contribuyentes que convivan con personas dependientes." },
+        { titulo: "Por adquisición o rehabilitación de vivienda habitual por jóvenes", descripcion: "Para contribuyentes jóvenes que inviertan en su vivienda habitual." },
+        { titulo: "Por arrendamiento de vivienda habitual", descripcion: "Para cantidades satisfechas por alquiler de vivienda habitual." },
+        { titulo: "Por inversiones en instalaciones medioambientales", descripcion: "Para inversiones destinadas a mejorar la eficiencia energética o medioambiental." },
+        { titulo: "Por inversión en la adquisición de acciones o participaciones sociales", descripcion: "Para inversión en entidades nuevas o de reciente creación." },
+        { titulo: "Por donaciones con finalidad ecológica", descripcion: "Para donaciones destinadas a la protección del medio ambiente." },
+        { titulo: "Por donaciones a entidades sin ánimo de lucro", descripcion: "Para donativos a entidades que cumplan los requisitos." },
+        { titulo: "Por gastos de defensa jurídica de la relación laboral", descripcion: "Para gastos derivados de procedimientos laborales." },
+        { titulo: "Por traslado de residencia a zonas rurales", descripcion: "Para contribuyentes que se trasladen a zonas en riesgo de despoblación." }
+      ],
+      "Cataluña": [
+        { titulo: "Por nacimiento o adopción de hijos", descripcion: "Para contribuyentes que tengan hijos por nacimiento o adopción en el ejercicio." },
+        { titulo: "Por adopción internacional de niños", descripcion: "Para adopciones internacionales que cumplan los requisitos." },
+        { titulo: "Por acogimiento familiar de menores", descripcion: "Para contribuyentes que tengan menores en acogimiento familiar." },
+        { titulo: "Por familias monoparentales", descripcion: "Para contribuyentes que formen unidades familiares monoparentales." },
+        { titulo: "Por alquiler de la vivienda habitual", descripcion: "Para cantidades satisfechas por el alquiler de la vivienda habitual." },
+        { titulo: "Por rehabilitación de la vivienda habitual", descripcion: "Para determinadas obras de rehabilitación de la vivienda habitual." },
+        { titulo: "Por inversión en vivienda habitual", descripcion: "Para determinadas cantidades invertidas en vivienda habitual." },
+        { titulo: "Por pago de intereses de préstamos para estudios", descripcion: "Para intereses de préstamos destinados a estudios universitarios." },
+        { titulo: "Por donaciones a entidades que fomentan la lengua catalana", descripcion: "Para donativos a entidades que promuevan el uso de la lengua catalana." },
+        { titulo: "Por donaciones a entidades sin ánimo de lucro", descripcion: "Para donativos a entidades que cumplan los requisitos." },
+        { titulo: "Por inversión en entidades de nueva creación", descripcion: "Para inversión en empresas nuevas o de reciente creación." },
+        { titulo: "Por obligaciones derivadas de situaciones de discapacidad", descripcion: "Para contribuyentes con discapacidad o con familiares en dicha situación." },
+        { titulo: "Por cuidado de hijos menores de 3 años", descripcion: "Para gastos de guardería o centros infantiles." },
+        { titulo: "Por viudedad", descripcion: "Para contribuyentes en situación de viudedad que cumplan los requisitos." },
+        { titulo: "Por contribuyentes que quedaron viudos en el ejercicio", descripcion: "Para contribuyentes que hayan quedado viudos en el año fiscal." },
+        { titulo: "Por contribuyentes en paro de larga duración", descripcion: "Para contribuyentes en situación de desempleo prolongado." }
+      ],
+      "Comunidad Valenciana": [
+        { titulo: "Por nacimiento, adopción o acogimiento familiar", descripcion: "Para contribuyentes que tengan hijos o menores en acogimiento." },
+        { titulo: "Por nacimiento o adopción múltiples", descripcion: "Para supuestos de partos o adopciones múltiples." },
+        { titulo: "Por nacimiento o adopción de hijos con discapacidad", descripcion: "Para contribuyentes con hijos con discapacidad." },
+        { titulo: "Por familia numerosa", descripcion: "Para contribuyentes que tengan reconocida la condición de familia numerosa." },
+        { titulo: "Por familia monoparental", descripcion: "Para contribuyentes que formen unidades familiares monoparentales." },
+        { titulo: "Por conciliación del trabajo con la vida familiar", descripcion: "Para contribuyentes que cumplan requisitos de conciliación." },
+        { titulo: "Por gastos de guardería y centros de primer ciclo de educación infantil", descripcion: "Para gastos de custodia de menores en centros autorizados." },
+        { titulo: "Por cuidado de ascendientes mayores de 75 años o con discapacidad", descripcion: "Para contribuyentes que convivan con ascendientes en determinadas condiciones." },
+        { titulo: "Por discapacidad del contribuyente o familiares", descripcion: "Para contribuyentes o familiares con discapacidad." },
+        { titulo: "Por arrendamiento de vivienda habitual", descripcion: "Para cantidades satisfechas por alquiler de vivienda habitual." },
+        { titulo: "Por inversión en vivienda habitual", descripcion: "Para determinadas cantidades invertidas en vivienda habitual." },
+        { titulo: "Por inversiones en instalaciones de autoconsumo de energía", descripcion: "Para inversiones en instalaciones de energías renovables." },
+        { titulo: "Por donaciones con finalidad ecológica", descripcion: "Para donaciones destinadas a la protección del medio ambiente." },
+        { titulo: "Por donaciones para la conservación del patrimonio cultural", descripcion: "Para donaciones destinadas a la conservación del patrimonio." },
+        { titulo: "Por donaciones a entidades sin ánimo de lucro", descripcion: "Para donativos a entidades que cumplan los requisitos." },
+        { titulo: "Por inversión en acciones o participaciones sociales", descripcion: "Para inversión en empresas nuevas o de reciente creación." },
+        { titulo: "Por gastos de defensa jurídica de la relación laboral", descripcion: "Para gastos derivados de procedimientos laborales." }
+      ],
+      "Extremadura": [
+        { titulo: "Por nacimiento, adopción o acogimiento familiar", descripcion: "Para contribuyentes que tengan hijos o menores en acogimiento." },
+        { titulo: "Por partos múltiples", descripcion: "Para supuestos de nacimientos múltiples." },
+        { titulo: "Por adopción internacional de niños", descripcion: "Para adopciones internacionales que cumplan los requisitos." },
+        { titulo: "Por cuidado de familiares con discapacidad", descripcion: "Para contribuyentes que convivan con familiares con discapacidad." },
+        { titulo: "Por cuidado de ascendientes mayores de 75 años", descripcion: "Para contribuyentes que convivan con ascendientes en determinadas condiciones." },
+        { titulo: "Por familia numerosa", descripcion: "Para contribuyentes que tengan reconocida la condición de familia numerosa." },
+        { titulo: "Por familia monoparental", descripcion: "Para contribuyentes que formen unidades familiares monoparentales." },
+        { titulo: "Por gastos de guardería", descripcion: "Para gastos de custodia de hijos menores en centros autorizados." },
+        { titulo: "Por arrendamiento de vivienda habitual", descripcion: "Para cantidades satisfechas por alquiler de vivienda habitual." },
+        { titulo: "Por adquisición o rehabilitación de vivienda habitual por jóvenes", descripcion: "Para contribuyentes jóvenes que inviertan en su vivienda habitual." },
+        { titulo: "Por traslado de residencia a zonas rurales", descripcion: "Para contribuyentes que trasladen su residencia a zonas en riesgo de despoblación." },
+        { titulo: "Por inversión en acciones o participaciones sociales", descripcion: "Para inversión en entidades nuevas o de reciente creación." },
+        { titulo: "Por donaciones con finalidad ecológica", descripcion: "Para donaciones destinadas a la protección del medio ambiente." },
+        { titulo: "Por donaciones a entidades sin ánimo de lucro", descripcion: "Para donativos a entidades que cumplan los requisitos." },
+        { titulo: "Por gastos de defensa jurídica de la relación laboral", descripcion: "Para gastos derivados de procedimientos laborales." }
+      ],
+      "Galicia": [
+        { titulo: "Por nacimiento o adopción de hijos", descripcion: "Para contribuyentes que tengan hijos por nacimiento o adopción en el ejercicio." },
+        { titulo: "Por adopción internacional de niños", descripcion: "Para adopciones internacionales que cumplan los requisitos." },
+        { titulo: "Por acogimiento familiar de menores", descripcion: "Para contribuyentes que tengan menores en acogimiento familiar." },
+        { titulo: "Por familia numerosa", descripcion: "Para contribuyentes que tengan reconocida la condición de familia numerosa." },
+        { titulo: "Por familia monoparental", descripcion: "Para contribuyentes que formen unidades familiares monoparentales." },
+        { titulo: "Por cuidado de hijos menores", descripcion: "Para gastos o situaciones relacionadas con el cuidado de hijos." },
+        { titulo: "Por cuidado de ascendientes mayores de 65 años", descripcion: "Para contribuyentes que convivan con ascendientes en determinadas condiciones." },
+        { titulo: "Por discapacidad del contribuyente o familiares", descripcion: "Para contribuyentes o familiares con discapacidad." },
+        { titulo: "Por gastos de guardería", descripcion: "Para gastos de custodia de hijos menores en centros autorizados." },
+        { titulo: "Por arrendamiento de vivienda habitual", descripcion: "Para cantidades satisfechas por alquiler de vivienda habitual." },
+        { titulo: "Por inversión en vivienda habitual", descripcion: "Para determinadas cantidades invertidas en vivienda habitual." },
+        { titulo: "Por rehabilitación de vivienda en zonas rurales", descripcion: "Para obras de rehabilitación en áreas rurales." },
+        { titulo: "Por inversión en acciones o participaciones sociales", descripcion: "Para inversión en entidades nuevas o de reciente creación." },
+        { titulo: "Por donaciones con finalidad ecológica", descripcion: "Para donaciones destinadas a la protección del medio ambiente." },
+        { titulo: "Por donaciones a entidades sin ánimo de lucro", descripcion: "Para donativos a entidades que cumplan los requisitos." },
+        { titulo: "Por gastos de defensa jurídica de la relación laboral", descripcion: "Para gastos derivados de procedimientos laborales." }
+      ],
+      "La Rioja": [
+        { titulo: "Por nacimiento o adopción de hijos", descripcion: "Para contribuyentes que tengan hijos por nacimiento o adopción en el ejercicio." },
+        { titulo: "Por familia numerosa", descripcion: "Para contribuyentes que tengan reconocida la condición de familia numerosa." },
+        { titulo: "Por familia monoparental", descripcion: "Para contribuyentes que formen unidades familiares monoparentales." },
+        { titulo: "Por cuidado de ascendientes mayores de 65 años", descripcion: "Para contribuyentes que convivan con ascendientes en determinadas condiciones." },
+        { titulo: "Por discapacidad del contribuyente o familiares", descripcion: "Para contribuyentes o familiares con discapacidad." },
+        { titulo: "Por adquisición, construcción o rehabilitación de vivienda habitual por jóvenes", descripcion: "Para contribuyentes jóvenes que inviertan en su vivienda habitual." },
+        { titulo: "Por arrendamiento de vivienda habitual por jóvenes", descripcion: "Para cantidades satisfechas por alquiler de vivienda habitual." },
+        { titulo: "Por inversión en acciones o participaciones sociales", descripcion: "Para inversión en entidades nuevas o de reciente creación." },
+        { titulo: "Por donaciones con finalidad ecológica", descripcion: "Para donaciones destinadas a la protección del medio ambiente." },
+        { titulo: "Por donaciones a entidades sin ánimo de lucro", descripcion: "Para donativos a entidades que cumplan los requisitos." },
+        { titulo: "Por gastos de defensa jurídica de la relación laboral", descripcion: "Para gastos derivados de procedimientos laborales." },
+        { titulo: "Por gastos en guarderías", descripcion: "Para gastos de custodia de hijos menores en centros autorizados." }
+      ],
+      "Murcia": [
+        { titulo: "Por nacimiento o adopción de hijos", descripcion: "Para contribuyentes que tengan hijos por nacimiento o adopción en el ejercicio." },
+        { titulo: "Por familia numerosa", descripcion: "Para contribuyentes que tengan reconocida la condición de familia numerosa." },
+        { titulo: "Por familia monoparental", descripcion: "Para contribuyentes que formen unidades familiares monoparentales." },
+        { titulo: "Por cuidado de personas dependientes", descripcion: "Para contribuyentes que convivan con personas dependientes." },
+        { titulo: "Por discapacidad del contribuyente o familiares", descripcion: "Para contribuyentes o familiares con discapacidad." },
+        { titulo: "Por gastos de guardería", descripcion: "Para gastos de custodia de hijos menores en centros autorizados." },
+        { titulo: "Por arrendamiento de vivienda habitual", descripcion: "Para cantidades satisfechas por alquiler de vivienda habitual." },
+        { titulo: "Por inversión en vivienda habitual por jóvenes", descripcion: "Para contribuyentes jóvenes que inviertan en su vivienda habitual." },
+        { titulo: "Por inversión en acciones o participaciones sociales", descripcion: "Para inversión en entidades nuevas o de reciente creación." },
+        { titulo: "Por donaciones con finalidad ecológica", descripcion: "Para donaciones destinadas a la protección del medio ambiente." },
+        { titulo: "Por donaciones a entidades sin ánimo de lucro", descripcion: "Para donativos a entidades que cumplan los requisitos." },
+        { titulo: "Por gastos de defensa jurídica de la relación laboral", descripcion: "Para gastos derivados de procedimientos laborales." }
+      ],
+      "Navarra": [
+        { titulo: "Por descendientes", descripcion: "Para contribuyentes con descendientes a su cargo según la normativa foral." },
+        { titulo: "Por ascendientes", descripcion: "Para contribuyentes que convivan con ascendientes en determinadas condiciones." },
+        { titulo: "Por discapacidad del contribuyente o familiares", descripcion: "Para contribuyentes o familiares con discapacidad." },
+        { titulo: "Por cuidado de familiares", descripcion: "Para contribuyentes que atiendan a familiares dependientes." },
+        { titulo: "Por familia numerosa", descripcion: "Para contribuyentes que tengan reconocida esta condición." },
+        { titulo: "Por arrendamiento de vivienda habitual", descripcion: "Para cantidades satisfechas por alquiler de vivienda habitual." },
+        { titulo: "Por adquisición de vivienda habitual", descripcion: "Para inversión en vivienda habitual según normativa foral." },
+        { titulo: "Por inversión en actividades empresariales", descripcion: "Para inversión en actividades económicas o empresariales." },
+        { titulo: "Por donaciones", descripcion: "Para donativos a entidades que cumplan los requisitos." },
+        { titulo: "Por aportaciones a sistemas de previsión social", descripcion: "Para aportaciones a planes de pensiones u otros sistemas." },
+        { titulo: "Por gastos de formación", descripcion: "Para determinados gastos formativos." },
+        { titulo: "Por gastos de defensa jurídica", descripcion: "Para gastos derivados de procedimientos laborales." }
+      ],
+      "País Vasco": [
+        { titulo: "Régimen foral propio", descripcion: "Las deducciones del IRPF se regulan por las Diputaciones Forales (Álava, Bizkaia y Gipuzkoa) y no por el régimen común estatal." }
+      ],
+      "Ceuta": [
+        { titulo: "Deducción por rentas obtenidas en Ceuta", descripcion: "Las rentas obtenidas en Ceuta tienen derecho a una deducción específica en la cuota del IRPF." }
+      ],
+      "Melilla": [
+        { titulo: "Deducción por rentas obtenidas en Melilla", descripcion: "Las rentas obtenidas en Melilla tienen derecho a una deducción específica en la cuota del IRPF." }
+      ]
+    };
+
+    function renderizarDeducciones() {
+      const comunidadSeleccionada = document.getElementById("comunidadAutonoma").value;
+      const contenedor = document.getElementById("deduccionesAutonomicasContenedor");
+      const texto = document.getElementById("textoComunidadDeducciones");
+      const lista = document.getElementById("listaDeducciones");
+
+      contenedor.style.display = "none";
+      lista.style.display = "none";
+      lista.innerHTML = "";
+      texto.textContent = "";
+
+      if (comunidadSeleccionada === "") {
+        return;
+      }
+
+      contenedor.style.display = "block";
+      texto.textContent = "Deducciones autonómicas correspondientes a " + comunidadSeleccionada + ":";
+
+      const deducciones = DEDUCCIONES_POR_COMUNIDAD[comunidadSeleccionada] || [];
+
+      if (deducciones.length === 0) {
+        lista.style.display = "block";
+        lista.innerHTML = "<p class='texto-deduccion'>Todavía no se han cargado deducciones para esta comunidad.</p>";
+        return;
+      }
+
+      let html = "";
+
+      deducciones.forEach(function(deduccion, index) {
+        const idCheck = "deduccion_" + index;
+        html += `
+          <div class="item-deduccion">
+            <label class="check-deduccion">
+              <input type="checkbox" id="${idCheck}" name="deduccionesSeleccionadas" value="${deduccion.titulo}">
+              <span><strong>${deduccion.titulo}</strong></span>
+            </label>
+            <div class="descripcion-deduccion">${deduccion.descripcion}</div>
+          </div>
+        `;
+      });
+
+      lista.innerHTML = html;
+      lista.style.display = "block";
     }
-  ],
-
-  "Madrid": [
-    {
-      titulo: "Por nacimiento o adopción de hijos",
-      descripcion: "Para contribuyentes que hayan tenido hijos por nacimiento o adopción en el ejercicio."
-    },
-    {
-      titulo: "Por adopción internacional de niños",
-      descripcion: "Para adopciones internacionales que cumplan los requisitos establecidos."
-    },
-    {
-      titulo: "Por acogimiento familiar de menores",
-      descripcion: "Para supuestos de acogimiento familiar de menores."
-    },
-    {
-      titulo: "Por acogimiento no remunerado de mayores de 65 años y/o personas con discapacidad",
-      descripcion: "Para quienes acojan sin remuneración a mayores de 65 años o personas con discapacidad."
-    },
-    {
-      titulo: "Por cuidado de ascendientes",
-      descripcion: "Para contribuyentes que soporten el cuidado de ascendientes en las condiciones exigidas."
-    },
-    {
-      titulo: "Por arrendamiento de la vivienda habitual",
-      descripcion: "Para cantidades satisfechas por el alquiler de la vivienda habitual."
-    },
-    {
-      titulo: "Por gastos derivados del arrendamiento de viviendas",
-      descripcion: "Para determinados gastos vinculados al arrendamiento de viviendas."
-    },
-    {
-      titulo: "Por arrendamiento de viviendas vacías",
-      descripcion: "Para fomentar el alquiler de viviendas vacías en los términos legales."
-    },
-    {
-      titulo: "Por donativos a fundaciones y clubes deportivos",
-      descripcion: "Para donativos efectuados a fundaciones y clubes deportivos que cumplan los requisitos."
-    },
-    {
-      titulo: "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
-      descripcion: "Para compensar el aumento del coste financiero de préstamos vinculados a la vivienda habitual."
-    },
-    {
-      titulo: "Por cambio de residencia a un municipio en riesgo de despoblación",
-      descripcion: "Para contribuyentes que cambien su residencia a municipios madrileños en riesgo de despoblación."
-    },
-    {
-      titulo: "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
-      descripcion: "Para adquisición de vivienda habitual en municipios con riesgo de despoblación."
-    },
-    {
-      titulo: "Por gastos educativos",
-      descripcion: "Para determinados gastos educativos admitidos por la normativa autonómica."
-    },
-    {
-      titulo: "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
-      descripcion: "Para gastos o situaciones vinculadas al cuidado de hijos pequeños, mayores dependientes o personas con discapacidad."
-    },
-    {
-      titulo: "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
-      descripcion: "Para intereses satisfechos por jóvenes menores de 30 años por préstamos destinados a vivienda."
-    },
-    {
-      titulo: "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
-      descripcion: "Para intereses de préstamos destinados a estudios universitarios y de posgrado."
-    },
-    {
-      titulo: "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
-      descripcion: "Para adquisición de vivienda habitual motivada por nacimiento o adopción."
-    },
-    {
-      titulo: "Por la obtención de la condición de familia numerosa de categoría general o especial",
-      descripcion: "Para contribuyentes que obtengan la condición de familia numerosa general o especial."
-    },
-    {
-      titulo: "Para familias con dos o más descendientes e ingresos reducidos",
-      descripcion: "Para unidades familiares con dos o más descendientes y rentas reducidas."
-    },
-    {
-      titulo: "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
-      descripcion: "Para inversión en empresas nuevas o de reciente creación."
-    },
-    {
-      titulo: "Para el fomento del autoempleo de jóvenes menores de 35 años",
-      descripcion: "Para jóvenes menores de 35 años que inicien actividad por cuenta propia."
-    },
-    {
-      titulo: "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
-      descripcion: "Para determinadas inversiones en entidades cotizadas en mercados de expansión."
-    },
-    {
-      titulo: "Por inversiones de nuevos contribuyentes procedentes del extranjero",
-      descripcion: "Para nuevos contribuyentes llegados del extranjero que cumplan los requisitos."
-    }
-  ],
-
-"Andalucía": [
-  {
-    titulo: "Por nacimiento, adopción o acogimiento familiar de menores",
-    descripcion: "Para contribuyentes que tengan hijos por nacimiento, adopción o acogimiento."
-  },
-  {
-    titulo: "Por adopción internacional de menores",
-    descripcion: "Para adopciones internacionales que cumplan los requisitos."
-  },
-  {
-    titulo: "Por familia numerosa",
-    descripcion: "Para contribuyentes con título de familia numerosa."
-  },
-  {
-    titulo: "Por contribuyentes con discapacidad",
-    descripcion: "Para contribuyentes con discapacidad en los términos establecidos."
-  },
-  {
-    titulo: "Por asistencia a personas con discapacidad",
-    descripcion: "Para quienes convivan con personas con discapacidad y cumplan los requisitos."
-  },
-  {
-    titulo: "Por ayuda doméstica",
-    descripcion: "Para gastos por contratación de empleados del hogar."
-  },
-  {
-    titulo: "Por inversión en vivienda habitual protegida",
-    descripcion: "Para adquisición o rehabilitación de vivienda protegida."
-  },
-  {
-    titulo: "Por alquiler de vivienda habitual",
-    descripcion: "Para cantidades satisfechas por alquiler de vivienda habitual."
-  },
-  {
-    titulo: "Por inversión en la adquisición de acciones y participaciones sociales",
-    descripcion: "Para inversión en entidades nuevas o de reciente creación."
-  },
-  {
-    titulo: "Por donativos con finalidad ecológica",
-    descripcion: "Para donaciones destinadas a la protección del medio ambiente."
-  },
-  {
-    titulo: "Por donativos a entidades sin ánimo de lucro",
-    descripcion: "Para donativos realizados a entidades que cumplan los requisitos."
-  },
-  {
-    titulo: "Por gastos educativos",
-    descripcion: "Para determinados gastos educativos admitidos por la normativa autonómica."
-  },
-  {
-    titulo: "Por traslado de residencia habitual",
-    descripcion: "Para contribuyentes que cambien su residencia por motivos laborales."
-  },
-  {
-    titulo: "Por contribuyentes viudos",
-    descripcion: "Para contribuyentes en situación de viudedad."
-  },
-  {
-    titulo: "Por gastos de defensa jurídica en procedimientos de despido",
-    descripcion: "Para gastos derivados de defensa jurídica en despidos."
-  }
-],
-
-"Aragón": [
-  {
-    titulo: "Por nacimiento o adopción del tercer hijo o sucesivos",
-    descripcion: "Para contribuyentes que tengan el tercer hijo o siguientes."
-  },
-  {
-    titulo: "Por nacimiento o adopción de un hijo con discapacidad",
-    descripcion: "Para supuestos de nacimiento o adopción de hijos con discapacidad."
-  },
-  {
-    titulo: "Por adopción internacional de niños",
-    descripcion: "Para adopciones internacionales que cumplan los requisitos."
-  },
-  {
-    titulo: "Por cuidado de personas dependientes",
-    descripcion: "Para contribuyentes que convivan con personas dependientes."
-  },
-  {
-    titulo: "Por acogimiento de personas mayores de 65 años",
-    descripcion: "Para quienes acojan a mayores de 65 años en su domicilio."
-  },
-  {
-    titulo: "Por gastos de guardería de hijos menores de 3 años",
-    descripcion: "Para gastos de custodia en guarderías."
-  },
-  {
-    titulo: "Por adquisición o rehabilitación de vivienda habitual en núcleos rurales",
-    descripcion: "Para inversión en vivienda en zonas rurales."
-  },
-  {
-    titulo: "Por arrendamiento de vivienda habitual",
-    descripcion: "Para cantidades satisfechas por alquiler de vivienda habitual."
-  },
-  {
-    titulo: "Por inversión en acciones o participaciones sociales",
-    descripcion: "Para inversión en entidades nuevas o de reciente creación."
-  },
-  {
-    titulo: "Por donaciones con finalidad ecológica",
-    descripcion: "Para donaciones destinadas a la protección del medio ambiente."
-  },
-  {
-    titulo: "Por donaciones a entidades sin ánimo de lucro",
-    descripcion: "Para donativos a entidades que cumplan los requisitos."
-  },
-  {
-    titulo: "Por gastos de defensa jurídica de la relación laboral",
-    descripcion: "Para gastos derivados de procedimientos laborales."
-  },
-  {
-    titulo: "Por gastos de formación",
-    descripcion: "Para determinados gastos formativos vinculados al empleo."
-  },
-  {
-    titulo: "Por inversión en entidades de economía social",
-    descripcion: "Para inversión en cooperativas u otras entidades de economía social."
-  },
-  {
-    titulo: "Por adquisición de vivienda habitual por víctimas de terrorismo",
-    descripcion: "Para contribuyentes que cumplan esta condición específica."
-  }
-],
-
-"Asturias": [
-  {
-    titulo: "Por acogimiento no remunerado de mayores de 65 años",
-    descripcion: "Para contribuyentes que acojan en su domicilio a mayores de 65 años sin contraprestación."
-  },
-  {
-    titulo: "Por adquisición o adecuación de vivienda habitual para contribuyentes con discapacidad",
-    descripcion: "Para inversión en vivienda habitual adaptada a personas con discapacidad."
-  },
-  {
-    titulo: "Por adquisición o rehabilitación de vivienda habitual en concejos en riesgo de despoblación",
-    descripcion: "Para inversión en vivienda en zonas rurales o en riesgo de despoblación."
-  },
-  {
-    titulo: "Por arrendamiento de vivienda habitual",
-    descripcion: "Para cantidades satisfechas por el alquiler de la vivienda habitual."
-  },
-  {
-    titulo: "Por gastos de descendientes en centros de cero a tres años",
-    descripcion: "Para gastos de guardería o centros infantiles."
-  },
-  {
-    titulo: "Por adopción internacional de menores",
-    descripcion: "Para adopciones internacionales que cumplan los requisitos."
-  },
-  {
-    titulo: "Por parto múltiple o por dos o más adopciones simultáneas",
-    descripcion: "Para supuestos de nacimiento o adopción múltiple."
-  },
-  {
-    titulo: "Por familias monoparentales",
-    descripcion: "Para contribuyentes que formen unidades familiares monoparentales."
-  },
-  {
-    titulo: "Por gastos de transporte público para residentes en zonas rurales",
-    descripcion: "Para gastos de transporte en determinadas zonas con menor acceso a servicios."
-  },
-  {
-    titulo: "Por inversión en acciones o participaciones sociales de nuevas entidades",
-    descripcion: "Para inversión en empresas nuevas o de reciente creación."
-  },
-  {
-    titulo: "Por donaciones con finalidad ecológica",
-    descripcion: "Para donaciones destinadas a la protección del medio ambiente."
-  },
-  {
-    titulo: "Por gastos de formación",
-    descripcion: "Para determinados gastos formativos vinculados al empleo."
-  },
-  {
-    titulo: "Por gastos de defensa jurídica en la relación laboral",
-    descripcion: "Para gastos derivados de procedimientos laborales."
-  },
-  {
-    titulo: "Por contribuyentes jóvenes menores de 35 años",
-    descripcion: "Para contribuyentes jóvenes que cumplan los requisitos establecidos."
-  }
-],
-
-"Illes Balears": [
-  {
-    titulo: "Por arrendamiento de vivienda habitual",
-    descripcion: "Para cantidades satisfechas por el alquiler de la vivienda habitual."
-  },
-  {
-    titulo: "Por gastos de adquisición de libros de texto",
-    descripcion: "Para gastos en libros de texto de educación obligatoria."
-  },
-  {
-    titulo: "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
-    descripcion: "Para gastos destinados al aprendizaje de idiomas."
-  },
-  {
-    titulo: "Por gastos de estudios de educación superior fuera de la isla de residencia",
-    descripcion: "Para estudios universitarios fuera de la isla de residencia habitual."
-  },
-  {
-    titulo: "Por gastos de guardería",
-    descripcion: "Para gastos de custodia de hijos menores en guarderías o centros infantiles."
-  },
-  {
-    titulo: "Por conciliación de la vida familiar y laboral",
-    descripcion: "Para contribuyentes que cumplan requisitos de conciliación."
-  },
-  {
-    titulo: "Por familias numerosas",
-    descripcion: "Para contribuyentes que tengan reconocida la condición de familia numerosa."
-  },
-  {
-    titulo: "Por discapacidad del contribuyente o familiares",
-    descripcion: "Para contribuyentes o familiares con discapacidad."
-  },
-  {
-    titulo: "Por donaciones a determinadas entidades",
-    descripcion: "Para donativos a entidades que cumplan los requisitos establecidos."
-  },
-  {
-    titulo: "Por inversión en vivienda habitual",
-    descripcion: "Para determinadas cantidades invertidas en vivienda habitual."
-  },
-  {
-    titulo: "Por inversión en acciones o participaciones sociales de nuevas entidades",
-    descripcion: "Para inversión en empresas nuevas o de reciente creación."
-  },
-  {
-    titulo: "Por gastos de defensa jurídica de la relación laboral",
-    descripcion: "Para gastos derivados de procedimientos laborales."
-  }
-],
-
-"Cantabria": [
-  {
-    titulo: "Por arrendamiento de vivienda habitual por jóvenes, mayores y personas con discapacidad",
-    descripcion: "Para contribuyentes que cumplan determinados requisitos de edad o discapacidad en el alquiler de vivienda habitual."
-  },
-  {
-    titulo: "Por cuidado de familiares",
-    descripcion: "Para contribuyentes que convivan con ascendientes o descendientes en determinadas condiciones."
-  },
-  {
-    titulo: "Por acogimiento familiar de menores",
-    descripcion: "Para contribuyentes que tengan menores en acogimiento familiar."
-  },
-  {
-    titulo: "Por nacimiento o adopción de hijos",
-    descripcion: "Para contribuyentes que tengan hijos por nacimiento o adopción en el ejercicio."
-  },
-  {
-    titulo: "Por familias monoparentales",
-    descripcion: "Para contribuyentes que formen unidades familiares monoparentales."
-  },
-  {
-    titulo: "Por gastos de guardería",
-    descripcion: "Para gastos de custodia de hijos menores en guarderías o centros infantiles."
-  },
-  {
-    titulo: "Por gastos de enfermedad",
-    descripcion: "Para determinados gastos médicos y sanitarios admitidos."
-  },
-  {
-    titulo: "Por inversión en la adquisición de acciones o participaciones sociales",
-    descripcion: "Para inversión en entidades nuevas o de reciente creación."
-  },
-  {
-    titulo: "Por donaciones a fundaciones o entidades",
-    descripcion: "Para donativos a entidades que cumplan los requisitos establecidos."
-  },
-  {
-    titulo: "Por gastos de defensa jurídica de la relación laboral",
-    descripcion: "Para gastos derivados de procedimientos laborales."
-  },
-  {
-    titulo: "Por gastos de formación",
-    descripcion: "Para determinados gastos formativos vinculados al empleo."
-  }
-],
-
-"Castilla-La Mancha": [
-  {
-    titulo: "Por nacimiento o adopción de hijos",
-    descripcion: "Para contribuyentes que tengan hijos por nacimiento o adopción en el ejercicio."
-  },
-  {
-    titulo: "Por familia numerosa",
-    descripcion: "Para contribuyentes que tengan reconocida la condición de familia numerosa."
-  },
-  {
-    titulo: "Por familia monoparental",
-    descripcion: "Para contribuyentes que formen unidades familiares monoparentales."
-  },
-  {
-    titulo: "Por cuidado de ascendientes",
-    descripcion: "Para contribuyentes que convivan con ascendientes en determinadas condiciones."
-  },
-  {
-    titulo: "Por discapacidad del contribuyente o de ascendientes o descendientes",
-    descripcion: "Para contribuyentes o familiares con discapacidad que cumplan los requisitos."
-  },
-  {
-    titulo: "Por gastos en guarderías o centros de educación infantil",
-    descripcion: "Para gastos de custodia de hijos menores en centros autorizados."
-  },
-  {
-    titulo: "Por gastos de enseñanza de idiomas",
-    descripcion: "Para gastos en formación en idiomas extranjeros."
-  },
-  {
-    titulo: "Por adquisición o rehabilitación de vivienda habitual por jóvenes",
-    descripcion: "Para contribuyentes jóvenes que adquieran o rehabiliten su vivienda habitual."
-  },
-  {
-    titulo: "Por arrendamiento de vivienda habitual por menores de 36 años",
-    descripcion: "Para cantidades satisfechas por alquiler por jóvenes."
-  },
-  {
-    titulo: "Por inversión en la adquisición de acciones o participaciones sociales",
-    descripcion: "Para inversión en entidades nuevas o de reciente creación."
-  },
-  {
-    titulo: "Por donaciones con finalidad ecológica",
-    descripcion: "Para donaciones destinadas a la protección del medio ambiente."
-  },
-  {
-    titulo: "Por donaciones a entidades sin ánimo de lucro",
-    descripcion: "Para donativos a entidades que cumplan los requisitos."
-  },
-  {
-    titulo: "Por gastos de enfermedad",
-    descripcion: "Para determinados gastos médicos y sanitarios admitidos."
-  },
-  {
-    titulo: "Por gastos de defensa jurídica de la relación laboral",
-    descripcion: "Para gastos derivados de procedimientos laborales."
-  },
-  {
-    titulo: "Por traslado de residencia a zonas rurales",
-    descripcion: "Para contribuyentes que trasladen su residencia a zonas en riesgo de despoblación."
-  }
-],
-
-"Castilla y León": [
-  {
-    titulo: "Por nacimiento o adopción de hijos",
-    descripcion: "Para contribuyentes que tengan hijos por nacimiento o adopción en el ejercicio."
-  },
-  {
-    titulo: "Por familia numerosa",
-    descripcion: "Para contribuyentes que tengan reconocida la condición de familia numerosa."
-  },
-  {
-    titulo: "Por discapacidad del contribuyente o familiares",
-    descripcion: "Para contribuyentes o familiares con discapacidad que cumplan los requisitos."
-  },
-  {
-    titulo: "Por cuidado de hijos menores",
-    descripcion: "Para gastos o situaciones relacionadas con el cuidado de hijos."
-  },
-  {
-    titulo: "Por gastos de adopción",
-    descripcion: "Para contribuyentes que hayan incurrido en gastos por adopción."
-  },
-  {
-    titulo: "Por acogimiento familiar de menores",
-    descripcion: "Para contribuyentes que tengan menores en acogimiento familiar."
-  },
-  {
-    titulo: "Por cuidado de personas dependientes",
-    descripcion: "Para contribuyentes que convivan con personas dependientes."
-  },
-  {
-    titulo: "Por adquisición o rehabilitación de vivienda habitual por jóvenes",
-    descripcion: "Para contribuyentes jóvenes que inviertan en su vivienda habitual."
-  },
-  {
-    titulo: "Por arrendamiento de vivienda habitual",
-    descripcion: "Para cantidades satisfechas por alquiler de vivienda habitual."
-  },
-  {
-    titulo: "Por inversiones en instalaciones medioambientales",
-    descripcion: "Para inversiones destinadas a mejorar la eficiencia energética o medioambiental."
-  },
-  {
-    titulo: "Por inversión en la adquisición de acciones o participaciones sociales",
-    descripcion: "Para inversión en entidades nuevas o de reciente creación."
-  },
-  {
-    titulo: "Por donaciones con finalidad ecológica",
-    descripcion: "Para donaciones destinadas a la protección del medio ambiente."
-  },
-  {
-    titulo: "Por donaciones a entidades sin ánimo de lucro",
-    descripcion: "Para donativos a entidades que cumplan los requisitos."
-  },
-  {
-    titulo: "Por gastos de defensa jurídica de la relación laboral",
-    descripcion: "Para gastos derivados de procedimientos laborales."
-  },
-  {
-    titulo: "Por traslado de residencia a zonas rurales",
-    descripcion: "Para contribuyentes que se trasladen a zonas en riesgo de despoblación."
-  }
-],
-
-"Cataluña": [
-  {
-    titulo: "Por nacimiento o adopción de hijos",
-    descripcion: "Para contribuyentes que tengan hijos por nacimiento o adopción en el ejercicio."
-  },
-  {
-    titulo: "Por adopción internacional de niños",
-    descripcion: "Para adopciones internacionales que cumplan los requisitos."
-  },
-  {
-    titulo: "Por acogimiento familiar de menores",
-    descripcion: "Para contribuyentes que tengan menores en acogimiento familiar."
-  },
-  {
-    titulo: "Por familias monoparentales",
-    descripcion: "Para contribuyentes que formen unidades familiares monoparentales."
-  },
-  {
-    titulo: "Por alquiler de la vivienda habitual",
-    descripcion: "Para cantidades satisfechas por el alquiler de la vivienda habitual."
-  },
-  {
-    titulo: "Por rehabilitación de la vivienda habitual",
-    descripcion: "Para determinadas obras de rehabilitación de la vivienda habitual."
-  },
-  {
-    titulo: "Por inversión en vivienda habitual",
-    descripcion: "Para determinadas cantidades invertidas en vivienda habitual."
-  },
-  {
-    titulo: "Por pago de intereses de préstamos para estudios",
-    descripcion: "Para intereses de préstamos destinados a estudios universitarios."
-  },
-  {
-    titulo: "Por donaciones a entidades que fomentan la lengua catalana",
-    descripcion: "Para donativos a entidades que promuevan el uso de la lengua catalana."
-  },
-  {
-    titulo: "Por donaciones a entidades sin ánimo de lucro",
-    descripcion: "Para donativos a entidades que cumplan los requisitos."
-  },
-  {
-    titulo: "Por inversión en entidades de nueva creación",
-    descripcion: "Para inversión en empresas nuevas o de reciente creación."
-  },
-  {
-    titulo: "Por obligaciones derivadas de situaciones de discapacidad",
-    descripcion: "Para contribuyentes con discapacidad o con familiares en dicha situación."
-  },
-  {
-    titulo: "Por cuidado de hijos menores de 3 años",
-    descripcion: "Para gastos de guardería o centros infantiles."
-  },
-  {
-    titulo: "Por viudedad",
-    descripcion: "Para contribuyentes en situación de viudedad que cumplan los requisitos."
-  },
-  {
-    titulo: "Por contribuyentes que quedaron viudos en el ejercicio",
-    descripcion: "Para contribuyentes que hayan quedado viudos en el año fiscal."
-  },
-  {
-    titulo: "Por contribuyentes en paro de larga duración",
-    descripcion: "Para contribuyentes en situación de desempleo prolongado."
-  }
-],
-
-"Comunidad Valenciana": [
-  {
-    titulo: "Por nacimiento, adopción o acogimiento familiar",
-    descripcion: "Para contribuyentes que tengan hijos o menores en acogimiento."
-  },
-  {
-    titulo: "Por nacimiento o adopción múltiples",
-    descripcion: "Para supuestos de partos o adopciones múltiples."
-  },
-  {
-    titulo: "Por nacimiento o adopción de hijos con discapacidad",
-    descripcion: "Para contribuyentes con hijos con discapacidad."
-  },
-  {
-    titulo: "Por familia numerosa",
-    descripcion: "Para contribuyentes que tengan reconocida la condición de familia numerosa."
-  },
-  {
-    titulo: "Por familia monoparental",
-    descripcion: "Para contribuyentes que formen unidades familiares monoparentales."
-  },
-  {
-    titulo: "Por conciliación del trabajo con la vida familiar",
-    descripcion: "Para contribuyentes que cumplan requisitos de conciliación."
-  },
-  {
-    titulo: "Por gastos de guardería y centros de primer ciclo de educación infantil",
-    descripcion: "Para gastos de custodia de menores en centros autorizados."
-  },
-  {
-    titulo: "Por cuidado de ascendientes mayores de 75 años o con discapacidad",
-    descripcion: "Para contribuyentes que convivan con ascendientes en determinadas condiciones."
-  },
-  {
-    titulo: "Por discapacidad del contribuyente o familiares",
-    descripcion: "Para contribuyentes o familiares con discapacidad."
-  },
-  {
-    titulo: "Por arrendamiento de vivienda habitual",
-    descripcion: "Para cantidades satisfechas por alquiler de vivienda habitual."
-  },
-  {
-    titulo: "Por inversión en vivienda habitual",
-    descripcion: "Para determinadas cantidades invertidas en vivienda habitual."
-  },
-  {
-    titulo: "Por inversiones en instalaciones de autoconsumo de energía",
-    descripcion: "Para inversiones en instalaciones de energías renovables."
-  },
-  {
-    titulo: "Por donaciones con finalidad ecológica",
-    descripcion: "Para donaciones destinadas a la protección del medio ambiente."
-  },
-  {
-    titulo: "Por donaciones para la conservación del patrimonio cultural",
-    descripcion: "Para donaciones destinadas a la conservación del patrimonio."
-  },
-  {
-    titulo: "Por donaciones a entidades sin ánimo de lucro",
-    descripcion: "Para donativos a entidades que cumplan los requisitos."
-  },
-  {
-    titulo: "Por inversión en acciones o participaciones sociales",
-    descripcion: "Para inversión en empresas nuevas o de reciente creación."
-  },
-  {
-    titulo: "Por gastos de defensa jurídica de la relación laboral",
-    descripcion: "Para gastos derivados de procedimientos laborales."
-  }
-],
-
-"Extremadura": [
-  {
-    titulo: "Por nacimiento, adopción o acogimiento familiar",
-    descripcion: "Para contribuyentes que tengan hijos o menores en acogimiento."
-  },
-  {
-    titulo: "Por partos múltiples",
-    descripcion: "Para supuestos de nacimientos múltiples."
-  },
-  {
-    titulo: "Por adopción internacional de niños",
-    descripcion: "Para adopciones internacionales que cumplan los requisitos."
-  },
-  {
-    titulo: "Por cuidado de familiares con discapacidad",
-    descripcion: "Para contribuyentes que convivan con familiares con discapacidad."
-  },
-  {
-    titulo: "Por cuidado de ascendientes mayores de 75 años",
-    descripcion: "Para contribuyentes que convivan con ascendientes en determinadas condiciones."
-  },
-  {
-    titulo: "Por familia numerosa",
-    descripcion: "Para contribuyentes que tengan reconocida la condición de familia numerosa."
-  },
-  {
-    titulo: "Por familia monoparental",
-    descripcion: "Para contribuyentes que formen unidades familiares monoparentales."
-  },
-  {
-    titulo: "Por gastos de guardería",
-    descripcion: "Para gastos de custodia de hijos menores en centros autorizados."
-  },
-  {
-    titulo: "Por arrendamiento de vivienda habitual",
-    descripcion: "Para cantidades satisfechas por alquiler de vivienda habitual."
-  },
-  {
-    titulo: "Por adquisición o rehabilitación de vivienda habitual por jóvenes",
-    descripcion: "Para contribuyentes jóvenes que inviertan en su vivienda habitual."
-  },
-  {
-    titulo: "Por traslado de residencia a zonas rurales",
-    descripcion: "Para contribuyentes que trasladen su residencia a zonas en riesgo de despoblación."
-  },
-  {
-    titulo: "Por inversión en acciones o participaciones sociales",
-    descripcion: "Para inversión en entidades nuevas o de reciente creación."
-  },
-  {
-    titulo: "Por donaciones con finalidad ecológica",
-    descripcion: "Para donaciones destinadas a la protección del medio ambiente."
-  },
-  {
-    titulo: "Por donaciones a entidades sin ánimo de lucro",
-    descripcion: "Para donativos a entidades que cumplan los requisitos."
-  },
-  {
-    titulo: "Por gastos de defensa jurídica de la relación laboral",
-    descripcion: "Para gastos derivados de procedimientos laborales."
-  }
-],
-
-"Galicia": [
-  {
-    titulo: "Por nacimiento o adopción de hijos",
-    descripcion: "Para contribuyentes que tengan hijos por nacimiento o adopción en el ejercicio."
-  },
-  {
-    titulo: "Por adopción internacional de niños",
-    descripcion: "Para adopciones internacionales que cumplan los requisitos."
-  },
-  {
-    titulo: "Por acogimiento familiar de menores",
-    descripcion: "Para contribuyentes que tengan menores en acogimiento familiar."
-  },
-  {
-    titulo: "Por familia numerosa",
-    descripcion: "Para contribuyentes que tengan reconocida la condición de familia numerosa."
-  },
-  {
-    titulo: "Por familia monoparental",
-    descripcion: "Para contribuyentes que formen unidades familiares monoparentales."
-  },
-  {
-    titulo: "Por cuidado de hijos menores",
-    descripcion: "Para gastos o situaciones relacionadas con el cuidado de hijos."
-  },
-  {
-    titulo: "Por cuidado de ascendientes mayores de 65 años",
-    descripcion: "Para contribuyentes que convivan con ascendientes en determinadas condiciones."
-  },
-  {
-    titulo: "Por discapacidad del contribuyente o familiares",
-    descripcion: "Para contribuyentes o familiares con discapacidad."
-  },
-  {
-    titulo: "Por gastos de guardería",
-    descripcion: "Para gastos de custodia de hijos menores en centros autorizados."
-  },
-  {
-    titulo: "Por arrendamiento de vivienda habitual",
-    descripcion: "Para cantidades satisfechas por alquiler de vivienda habitual."
-  },
-  {
-    titulo: "Por inversión en vivienda habitual",
-    descripcion: "Para determinadas cantidades invertidas en vivienda habitual."
-  },
-  {
-    titulo: "Por rehabilitación de vivienda en zonas rurales",
-    descripcion: "Para obras de rehabilitación en áreas rurales."
-  },
-  {
-    titulo: "Por inversión en acciones o participaciones sociales",
-    descripcion: "Para inversión en entidades nuevas o de reciente creación."
-  },
-  {
-    titulo: "Por donaciones con finalidad ecológica",
-    descripcion: "Para donaciones destinadas a la protección del medio ambiente."
-  },
-  {
-    titulo: "Por donaciones a entidades sin ánimo de lucro",
-    descripcion: "Para donativos a entidades que cumplan los requisitos."
-  },
-  {
-    titulo: "Por gastos de defensa jurídica de la relación laboral",
-    descripcion: "Para gastos derivados de procedimientos laborales."
-  }
-],
-
-"La Rioja": [
-  {
-    titulo: "Por nacimiento o adopción de hijos",
-    descripcion: "Para contribuyentes que tengan hijos por nacimiento o adopción en el ejercicio."
-  },
-  {
-    titulo: "Por familia numerosa",
-    descripcion: "Para contribuyentes que tengan reconocida la condición de familia numerosa."
-  },
-  {
-    titulo: "Por familia monoparental",
-    descripcion: "Para contribuyentes que formen unidades familiares monoparentales."
-  },
-  {
-    titulo: "Por cuidado de ascendientes mayores de 65 años",
-    descripcion: "Para contribuyentes que convivan con ascendientes en determinadas condiciones."
-  },
-  {
-    titulo: "Por discapacidad del contribuyente o familiares",
-    descripcion: "Para contribuyentes o familiares con discapacidad."
-  },
-  {
-    titulo: "Por adquisición, construcción o rehabilitación de vivienda habitual por jóvenes",
-    descripcion: "Para contribuyentes jóvenes que inviertan en su vivienda habitual."
-  },
-  {
-    titulo: "Por arrendamiento de vivienda habitual por jóvenes",
-    descripcion: "Para cantidades satisfechas por alquiler de vivienda habitual."
-  },
-  {
-    titulo: "Por inversión en acciones o participaciones sociales",
-    descripcion: "Para inversión en entidades nuevas o de reciente creación."
-  },
-  {
-    titulo: "Por donaciones con finalidad ecológica",
-    descripcion: "Para donaciones destinadas a la protección del medio ambiente."
-  },
-  {
-    titulo: "Por donaciones a entidades sin ánimo de lucro",
-    descripcion: "Para donativos a entidades que cumplan los requisitos."
-  },
-  {
-    titulo: "Por gastos de defensa jurídica de la relación laboral",
-    descripcion: "Para gastos derivados de procedimientos laborales."
-  },
-  {
-    titulo: "Por gastos en guarderías",
-    descripcion: "Para gastos de custodia de hijos menores en centros autorizados."
-  }
-],
-
-"Murcia": [
-  {
-    titulo: "Por nacimiento o adopción de hijos",
-    descripcion: "Para contribuyentes que tengan hijos por nacimiento o adopción en el ejercicio."
-  },
-  {
-    titulo: "Por familia numerosa",
-    descripcion: "Para contribuyentes que tengan reconocida la condición de familia numerosa."
-  },
-  {
-    titulo: "Por familia monoparental",
-    descripcion: "Para contribuyentes que formen unidades familiares monoparentales."
-  },
-  {
-    titulo: "Por cuidado de personas dependientes",
-    descripcion: "Para contribuyentes que convivan con personas dependientes."
-  },
-  {
-    titulo: "Por discapacidad del contribuyente o familiares",
-    descripcion: "Para contribuyentes o familiares con discapacidad."
-  },
-  {
-    titulo: "Por gastos de guardería",
-    descripcion: "Para gastos de custodia de hijos menores en centros autorizados."
-  },
-  {
-    titulo: "Por arrendamiento de vivienda habitual",
-    descripcion: "Para cantidades satisfechas por alquiler de vivienda habitual."
-  },
-  {
-    titulo: "Por inversión en vivienda habitual por jóvenes",
-    descripcion: "Para contribuyentes jóvenes que inviertan en su vivienda habitual."
-  },
-  {
-    titulo: "Por inversión en acciones o participaciones sociales",
-    descripcion: "Para inversión en entidades nuevas o de reciente creación."
-  },
-  {
-    titulo: "Por donaciones con finalidad ecológica",
-    descripcion: "Para donaciones destinadas a la protección del medio ambiente."
-  },
-  {
-    titulo: "Por donaciones a entidades sin ánimo de lucro",
-    descripcion: "Para donativos a entidades que cumplan los requisitos."
-  },
-  {
-    titulo: "Por gastos de defensa jurídica de la relación laboral",
-    descripcion: "Para gastos derivados de procedimientos laborales."
-  }
-],
-
-"Navarra": [
-  {
-    titulo: "Por descendientes",
-    descripcion: "Para contribuyentes con descendientes a su cargo según la normativa foral."
-  },
-  {
-    titulo: "Por ascendientes",
-    descripcion: "Para contribuyentes que convivan con ascendientes en determinadas condiciones."
-  },
-  {
-    titulo: "Por discapacidad del contribuyente o familiares",
-    descripcion: "Para contribuyentes o familiares con discapacidad."
-  },
-  {
-    titulo: "Por cuidado de familiares",
-    descripcion: "Para contribuyentes que atiendan a familiares dependientes."
-  },
-  {
-    titulo: "Por familia numerosa",
-    descripcion: "Para contribuyentes que tengan reconocida esta condición."
-  },
-  {
-    titulo: "Por arrendamiento de vivienda habitual",
-    descripcion: "Para cantidades satisfechas por alquiler de vivienda habitual."
-  },
-  {
-    titulo: "Por adquisición de vivienda habitual",
-    descripcion: "Para inversión en vivienda habitual según normativa foral."
-  },
-  {
-    titulo: "Por inversión en actividades empresariales",
-    descripcion: "Para inversión en actividades económicas o empresariales."
-  },
-  {
-    titulo: "Por donaciones",
-    descripcion: "Para donativos a entidades que cumplan los requisitos."
-  },
-  {
-    titulo: "Por aportaciones a sistemas de previsión social",
-    descripcion: "Para aportaciones a planes de pensiones u otros sistemas."
-  },
-  {
-    titulo: "Por gastos de formación",
-    descripcion: "Para determinados gastos formativos."
-  },
-  {
-    titulo: "Por gastos de defensa jurídica",
-    descripcion: "Para gastos derivados de procedimientos laborales."
-  }
-],
-
-"País Vasco": [
-  {
-    titulo: "Régimen foral propio",
-    descripcion: "Las deducciones del IRPF se regulan por las Diputaciones Forales (Álava, Bizkaia y Gipuzkoa) y no por el régimen común estatal."
-  }
-],
-
-"Ceuta": [
-  {
-    titulo: "Deducción por rentas obtenidas en Ceuta",
-    descripcion: "Las rentas obtenidas en Ceuta tienen derecho a una deducción específica en la cuota del IRPF."
-  }
-],
-
-"Melilla": [
-  {
-    titulo: "Deducción por rentas obtenidas en Melilla",
-    descripcion: "Las rentas obtenidas en Melilla tienen derecho a una deducción específica en la cuota del IRPF."
-  }
-  ],
-};
-    renumerarBloques();
-mostrarOcultar("familiaNumerosa", "datosFamiliaNumerosa");
-mostrarOcultar("tieneHijos", "datosHijos");
-mostrarOcultar("viviendaHabitual", "datosVivienda");
-mostrarConyugeSegunEstadoCivil();
-actualizarCamposDocumento();
-mostrarDeduccionesPorComunidad();
 
     function mostrarDeduccionesPorComunidad() {
-  const comunidad = document.getElementById("comunidadAutonoma");
-  const contenedor = document.getElementById("deduccionesAutonomicasContenedor");
-  const texto = document.getElementById("textoComunidadDeducciones");
-  const lista = document.getElementById("listaDeducciones");
-
-  comunidad.addEventListener("change", function() {
-    const comunidadSeleccionada = this.value;
-
-    contenedor.style.display = "none";
-    lista.style.display = "none";
-    lista.innerHTML = "";
-    texto.textContent = "";
-
-    if (comunidadSeleccionada === "") {
-      return;
+      const comunidad = document.getElementById("comunidadAutonoma");
+      comunidad.addEventListener("change", renderizarDeducciones);
     }
 
-    contenedor.style.display = "block";
-    texto.textContent = "Deducciones autonómicas correspondientes a " + comunidadSeleccionada + ":";
-
-    const deducciones = DEDUCCIONES_POR_COMUNIDAD[comunidadSeleccionada] || [];
-
-    if (deducciones.length === 0) {
-      lista.style.display = "block";
-      lista.innerHTML = "<p class='texto-deduccion'>Todavía no se han cargado deducciones para esta comunidad.</p>";
-      return;
+    function configurarEstadoInicialVivienda() {
+      document.getElementById("datosViviendaPropia").style.display = "none";
+      document.getElementById("datosHipoteca").style.display = "none";
+      document.getElementById("datosSeguroVidaHipoteca").style.display = "none";
+      document.getElementById("datosSeguroHogarHipoteca").style.display = "none";
+      document.getElementById("datosViviendaArrendada").style.display = "none";
+      document.getElementById("bloquePropietario2").style.display = "none";
+      document.getElementById("btnMostrarPropietario2").textContent = "Añadir segundo propietario/a";
     }
 
-    let html = "";
-
-    deducciones.forEach(function(deduccion, index) {
-  const idCheck = "deduccion_" + index;
-
-  html += `
-    <div class="item-deduccion">
-      <label class="check-deduccion">
-        <input type="checkbox" id="${idCheck}" name="deduccionesSeleccionadas" value="${deduccion.titulo}">
-        <span><strong>${deduccion.titulo}</strong></span>
-      </label>
-      <div class="descripcion-deduccion">${deduccion.descripcion}</div>
-    </div>
-  `;
-});
-
-    lista.innerHTML = html;
-    lista.style.display = "block";
-  });
-}
+    renumerarBloques();
+    mostrarOcultar("afiliadoSindicato", "datosCuotaSindical");
+    mostrarOcultar("familiaNumerosa", "datosFamiliaNumerosa");
+    mostrarOcultar("tieneHijos", "datosHijos");
+    mostrarConyugeSegunEstadoCivil();
+    actualizarCamposDocumento();
+    mostrarDeduccionesPorComunidad();
+    renderizarDeducciones();
+    configurarViviendaHabitual();
+    configurarSegundoPropietario();
 
     document.getElementById("formularioIRPF").addEventListener("reset", function() {
       setTimeout(resetearFormularioVisual, 0);
