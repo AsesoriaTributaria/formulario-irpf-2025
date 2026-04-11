@@ -280,6 +280,13 @@
               placeholder="12345678A"
               pattern="^[0-9]{8}[A-Za-z]$"
               title="El D.N.I. debe contener 8 números seguidos de una letra. Ejemplo: 12345678A">
+
+            <label for="validezDNI">Fecha de validez del D.N.I.</label>
+            <input
+              type="date"
+              id="validezDNI"
+              name="validezDNI"
+              title="Indique la fecha de validez del D.N.I.">
           </div>
 
           <div id="bloqueNIE" style="display:none;">
@@ -297,6 +304,9 @@
             <input type="text" id="codigoSoporteNIE" name="codigoSoporteNIE" placeholder="Ejemplo: C12345678">
           </div>
         </div>
+
+        <label for="domicilioActual">Domicilio actual</label>
+        <input type="text" id="domicilioActual" name="domicilioActual" placeholder="Ejemplo: Calle Ejemplo nº 10, 2ºA, 38001 Santa Cruz de Tenerife">
 
         <div class="fila">
           <div>
@@ -572,6 +582,8 @@
   </div>
 
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.3/jspdf.umd.min.js"></script>
+
   <script>
     const EMAILJS_PUBLIC_KEY = "jHr8uGVOfApDCKCum";
     const EMAILJS_SERVICE_ID = "service_vvlufit";
@@ -601,7 +613,7 @@
 
     function valorTexto(id) {
       const el = document.getElementById(id);
-      return el ? el.value : "";
+      return el ? el.value.trim() : "";
     }
 
     function textoSiNo(valor) {
@@ -621,6 +633,19 @@
       if (valor === "arrendada") return "Arrendada";
       if (valor === "familiar") return "De un familiar";
       return valor;
+    }
+
+    function textoTipoFamiliaNumerosa(valor) {
+      if (valor === "general") return "General";
+      if (valor === "especial") return "Especial";
+      return valor;
+    }
+
+    function formatearFecha(fechaISO) {
+      if (!fechaISO) return "";
+      const partes = fechaISO.split("-");
+      if (partes.length !== 3) return fechaISO;
+      return partes[2] + "/" + partes[1] + "/" + partes[0];
     }
 
     function mostrarConyugeSegunEstadoCivil() {
@@ -727,15 +752,7 @@
       });
     }
 
-    function mostrarResumen() {
-      const declaracion = document.getElementById("declaracionResponsable");
-
-      if (!declaracion.checked) {
-        alert("Debe declarar que la información facilitada es cierta, completa y exacta antes de continuar.");
-        declaracion.focus();
-        return;
-      }
-
+    function construirResumenTexto() {
       let resumen = "";
 
       resumen += "DATOS PERSONALES\n";
@@ -744,12 +761,14 @@
 
       if (valorTexto("tipoDocumento") === "dni") {
         resumen += "D.N.I.: " + valorTexto("dni") + "\n";
+        resumen += "Fecha de validez del D.N.I.: " + formatearFecha(valorTexto("validezDNI")) + "\n";
       } else if (valorTexto("tipoDocumento") === "nie") {
         resumen += "N.I.E.: " + valorTexto("nie") + "\n";
         resumen += "Código de soporte: " + valorTexto("codigoSoporteNIE") + "\n";
       }
 
-      resumen += "Fecha de nacimiento: " + valorTexto("fechaNacimiento") + "\n";
+      resumen += "Fecha de nacimiento: " + formatearFecha(valorTexto("fechaNacimiento")) + "\n";
+      resumen += "Domicilio actual: " + valorTexto("domicilioActual") + "\n";
       resumen += "Teléfono: " + valorTexto("telefono") + "\n";
       resumen += "Correo electrónico: " + valorTexto("email") + "\n";
       resumen += "Comunidad Autónoma: " + valorTexto("comunidadAutonoma") + "\n\n";
@@ -768,14 +787,14 @@
         resumen += "Nombre del cónyuge: " + valorTexto("nombreConyuge") + "\n";
         resumen += "NIF del cónyuge: " + valorTexto("nifConyuge") + "\n";
       }
-      resumen += "Tributación: " + valorTexto("tributacion") + "\n";
+      resumen += "Tributación: " + valorTexto("tributacion") + "\n\n";
 
       resumen += "FAMILIA NUMEROSA\n";
       resumen += "Carnet: " + textoSiNo(valorTexto("familiaNumerosa")) + "\n";
       if (valorTexto("familiaNumerosa") === "si") {
-        resumen += "Tipo: " + valorTexto("tipoFamiliaNumerosa") + "\n";
+        resumen += "Tipo: " + textoTipoFamiliaNumerosa(valorTexto("tipoFamiliaNumerosa")) + "\n";
         resumen += "Número de carnet: " + valorTexto("numeroCarnetFamiliaNumerosa") + "\n";
-        resumen += "Caducidad: " + valorTexto("caducidadCarnetFamiliaNumerosa") + "\n";
+        resumen += "Caducidad: " + formatearFecha(valorTexto("caducidadCarnetFamiliaNumerosa")) + "\n";
       }
       resumen += "\n";
 
@@ -838,14 +857,71 @@
         }
       }
 
+      return resumen;
+    }
+
+    function mostrarResumen() {
+      const declaracion = document.getElementById("declaracionResponsable");
+
+      if (!declaracion.checked) {
+        alert("Debe declarar que la información facilitada es cierta, completa y exacta antes de continuar.");
+        declaracion.focus();
+        return;
+      }
+
       const resultado = document.getElementById("resultado");
       resultado.style.display = "block";
-      resultado.textContent = resumen;
+      resultado.textContent = construirResumenTexto();
 
       document.getElementById("btnEnviar").style.display = "inline-block";
     }
 
-    function enviarFormulario() {
+    function dividirTexto(doc, texto, x, yInicial, maxWidth, lineHeight, margenInferior) {
+      const pageHeight = doc.internal.pageSize.height;
+      const lineas = doc.splitTextToSize(texto, maxWidth);
+      let y = yInicial;
+
+      lineas.forEach((linea) => {
+        if (y > pageHeight - margenInferior) {
+          doc.addPage();
+          y = 20;
+        }
+        doc.text(linea, x, y);
+        y += lineHeight;
+      });
+
+      return y;
+    }
+
+    function generarPdfBase64(resumenTexto) {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({
+        orientation: "p",
+        unit: "mm",
+        format: "a4"
+      });
+
+      const nombreCliente = valorTexto("nombre") || "cliente";
+      const fechaGeneracion = new Date();
+      const fechaTexto = fechaGeneracion.toLocaleDateString("es-ES");
+      const horaTexto = fechaGeneracion.toLocaleTimeString("es-ES");
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(16);
+      doc.text("Cuestionario IRPF 2025", 15, 15);
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10);
+      doc.text("Cliente: " + nombreCliente, 15, 23);
+      doc.text("Fecha de generación: " + fechaTexto + " " + horaTexto, 15, 29);
+
+      doc.setFontSize(11);
+      dividirTexto(doc, resumenTexto, 15, 40, 180, 6, 15);
+
+      return doc.output("datauristring");
+    }
+
+    async function enviarFormulario() {
       const declaracion = document.getElementById("declaracionResponsable");
 
       if (!declaracion.checked) {
@@ -854,123 +930,144 @@
         return;
       }
 
-      const tipoDocumento = valorTexto("tipoDocumento");
-      let documento = "";
-      let datoComplementarioDocumento = "";
+      const btnEnviar = document.getElementById("btnEnviar");
+      btnEnviar.disabled = true;
+      btnEnviar.textContent = "Enviando...";
 
-      if (tipoDocumento === "dni") {
-        documento = valorTexto("dni");
-      } else if (tipoDocumento === "nie") {
-        documento = valorTexto("nie");
-        datoComplementarioDocumento = "Código de soporte: " + valorTexto("codigoSoporteNIE");
-      }
+      try {
+        const tipoDocumento = valorTexto("tipoDocumento");
+        let documento = "";
+        let datoComplementarioDocumento = "";
 
-      const deduccionesSeleccionadas = obtenerDeduccionesSeleccionadas();
-      const deduccionesTexto = deduccionesSeleccionadas.length > 0
-        ? deduccionesSeleccionadas.map(d => "• " + d).join("\n")
-        : "No se ha marcado ninguna deducción.";
-
-      let bloqueDatosPersonales = "";
-      bloqueDatosPersonales += "Nombre: " + valorTexto("nombre") + "\n";
-      bloqueDatosPersonales += "Tipo de documento: " + (tipoDocumento ? tipoDocumento.toUpperCase() : "") + "\n";
-      bloqueDatosPersonales += "Documento: " + documento + "\n";
-      if (datoComplementarioDocumento) {
-        bloqueDatosPersonales += datoComplementarioDocumento + "\n";
-      }
-      bloqueDatosPersonales += "Fecha de nacimiento: " + valorTexto("fechaNacimiento") + "\n";
-      bloqueDatosPersonales += "Teléfono: " + valorTexto("telefono") + "\n";
-      bloqueDatosPersonales += "Correo electrónico: " + valorTexto("email") + "\n";
-      bloqueDatosPersonales += "Comunidad Autónoma: " + valorTexto("comunidadAutonoma");
-
-      let bloqueSituacionLaboral = "";
-      bloqueSituacionLaboral += "Desempleado durante 6 meses o más en 2025: " + textoSiNo(valorTexto("desempleado6Meses")) + "\n";
-      bloqueSituacionLaboral += "Afiliado a algún sindicato: " + textoSiNo(valorTexto("afiliadoSindicato")) + "\n";
-      if (valorTexto("afiliadoSindicato") === "si") {
-        bloqueSituacionLaboral += "Cuota sindical pagada en 2025: " + valorTexto("cuotaSindical") + " €";
-      }
-
-      let bloqueSituacionFamiliar = "";
-      bloqueSituacionFamiliar += "Estado civil: " + valorTexto("estadoCivil") + "\n";
-      if (valorTexto("estadoCivil") === "casado") {
-        bloqueSituacionFamiliar += "Nombre del cónyuge: " + valorTexto("nombreConyuge") + "\n";
-        bloqueSituacionFamiliar += "NIF del cónyuge: " + valorTexto("nifConyuge") + "\n";
-      }
-      bloqueSituacionFamiliar += "Tipo de tributación: " + valorTexto("tributacion") + "\n\n";
-
-      bloqueSituacionFamiliar += "Familia numerosa: " + textoSiNo(valorTexto("familiaNumerosa")) + "\n";
-      if (valorTexto("familiaNumerosa") === "si") {
-        bloqueSituacionFamiliar += "Tipo de carnet: " + valorTexto("tipoFamiliaNumerosa") + "\n";
-        bloqueSituacionFamiliar += "Número de carnet: " + valorTexto("numeroCarnetFamiliaNumerosa") + "\n";
-        bloqueSituacionFamiliar += "Caducidad del carnet: " + valorTexto("caducidadCarnetFamiliaNumerosa") + "\n";
-      }
-      bloqueSituacionFamiliar += "\n";
-
-      bloqueSituacionFamiliar += "Tiene hijos: " + textoSiNo(valorTexto("tieneHijos")) + "\n";
-      if (valorTexto("tieneHijos") === "si") {
-        bloqueSituacionFamiliar += "Número de hijos: " + valorTexto("numeroHijos") + "\n";
-        bloqueSituacionFamiliar += "Hijos menores de 25 años: " + textoSiNo(valorTexto("hijosMenores25")) + "\n";
-        bloqueSituacionFamiliar += "Hijos con discapacidad: " + textoSiNo(valorTexto("hijosDiscapacidad"));
-      }
-
-      let bloqueVivienda = "";
-      bloqueVivienda += "Régimen de tenencia de la vivienda habitual: " + textoRegimenVivienda(valorTexto("regimenTenenciaVivienda")) + "\n";
-
-      if (valorTexto("regimenTenenciaVivienda") === "propia") {
-        bloqueVivienda += "Tiene hipoteca: " + textoSiNo(valorTexto("tieneHipoteca")) + "\n";
-
-        if (valorTexto("tieneHipoteca") === "si") {
-          bloqueVivienda += "Seguro de vida vinculado a la hipoteca: " + textoSiNo(valorTexto("seguroVidaHipoteca")) + "\n";
-          if (valorTexto("seguroVidaHipoteca") === "si") {
-            bloqueVivienda += "Importe pagado por seguro de vida en 2025: " + valorTexto("importeSeguroVidaHipoteca") + " €\n";
-          }
-
-          bloqueVivienda += "Seguro de hogar vinculado a la hipoteca: " + textoSiNo(valorTexto("seguroHogarHipoteca")) + "\n";
-          if (valorTexto("seguroHogarHipoteca") === "si") {
-            bloqueVivienda += "Importe pagado por seguro de hogar en 2025: " + valorTexto("importeSeguroHogarHipoteca") + " €\n";
-          }
-        }
-      } else if (valorTexto("regimenTenenciaVivienda") === "arrendada") {
-        bloqueVivienda += "Nombre y apellidos del propietario/a 1: " + valorTexto("nombrePropietario1") + "\n";
-        bloqueVivienda += "DNI/NIE del propietario/a 1: " + valorTexto("dniPropietario1") + "\n";
-
-        if (valorTexto("nombrePropietario2") || valorTexto("dniPropietario2")) {
-          bloqueVivienda += "Nombre y apellidos del propietario/a 2: " + valorTexto("nombrePropietario2") + "\n";
-          bloqueVivienda += "DNI/NIE del propietario/a 2: " + valorTexto("dniPropietario2") + "\n";
+        if (tipoDocumento === "dni") {
+          documento = valorTexto("dni");
+          datoComplementarioDocumento = "Fecha de validez del D.N.I.: " + formatearFecha(valorTexto("validezDNI"));
+        } else if (tipoDocumento === "nie") {
+          documento = valorTexto("nie");
+          datoComplementarioDocumento = "Código de soporte: " + valorTexto("codigoSoporteNIE");
         }
 
-        bloqueVivienda += "Importe pagado en el ejercicio 2025: " + valorTexto("importeAlquiler2025") + " €";
+        const deduccionesSeleccionadas = obtenerDeduccionesSeleccionadas();
+        const deduccionesTexto = deduccionesSeleccionadas.length > 0
+          ? deduccionesSeleccionadas.map(d => "• " + d).join("\n")
+          : "No se ha marcado ninguna deducción.";
+
+        let bloqueDatosPersonales = "";
+        bloqueDatosPersonales += "Nombre: " + valorTexto("nombre") + "\n";
+        bloqueDatosPersonales += "Tipo de documento: " + (tipoDocumento ? tipoDocumento.toUpperCase() : "") + "\n";
+        bloqueDatosPersonales += "Documento: " + documento + "\n";
+        if (datoComplementarioDocumento) {
+          bloqueDatosPersonales += datoComplementarioDocumento + "\n";
+        }
+        bloqueDatosPersonales += "Fecha de nacimiento: " + formatearFecha(valorTexto("fechaNacimiento")) + "\n";
+        bloqueDatosPersonales += "Domicilio actual: " + valorTexto("domicilioActual") + "\n";
+        bloqueDatosPersonales += "Teléfono: " + valorTexto("telefono") + "\n";
+        bloqueDatosPersonales += "Correo electrónico: " + valorTexto("email") + "\n";
+        bloqueDatosPersonales += "Comunidad Autónoma: " + valorTexto("comunidadAutonoma");
+
+        let bloqueSituacionLaboral = "";
+        bloqueSituacionLaboral += "Desempleado durante 6 meses o más en 2025: " + textoSiNo(valorTexto("desempleado6Meses")) + "\n";
+        bloqueSituacionLaboral += "Afiliado a algún sindicato: " + textoSiNo(valorTexto("afiliadoSindicato")) + "\n";
+        if (valorTexto("afiliadoSindicato") === "si") {
+          bloqueSituacionLaboral += "Cuota sindical pagada en 2025: " + valorTexto("cuotaSindical") + " €";
+        }
+
+        let bloqueSituacionFamiliar = "";
+        bloqueSituacionFamiliar += "Estado civil: " + valorTexto("estadoCivil") + "\n";
+        if (valorTexto("estadoCivil") === "casado") {
+          bloqueSituacionFamiliar += "Nombre del cónyuge: " + valorTexto("nombreConyuge") + "\n";
+          bloqueSituacionFamiliar += "NIF del cónyuge: " + valorTexto("nifConyuge") + "\n";
+        }
+        bloqueSituacionFamiliar += "Tipo de tributación: " + valorTexto("tributacion") + "\n\n";
+
+        bloqueSituacionFamiliar += "Familia numerosa: " + textoSiNo(valorTexto("familiaNumerosa")) + "\n";
+        if (valorTexto("familiaNumerosa") === "si") {
+          bloqueSituacionFamiliar += "Tipo de carnet: " + textoTipoFamiliaNumerosa(valorTexto("tipoFamiliaNumerosa")) + "\n";
+          bloqueSituacionFamiliar += "Número de carnet: " + valorTexto("numeroCarnetFamiliaNumerosa") + "\n";
+          bloqueSituacionFamiliar += "Caducidad del carnet: " + formatearFecha(valorTexto("caducidadCarnetFamiliaNumerosa")) + "\n";
+        }
+        bloqueSituacionFamiliar += "\n";
+
+        bloqueSituacionFamiliar += "Tiene hijos: " + textoSiNo(valorTexto("tieneHijos")) + "\n";
+        if (valorTexto("tieneHijos") === "si") {
+          bloqueSituacionFamiliar += "Número de hijos: " + valorTexto("numeroHijos") + "\n";
+          bloqueSituacionFamiliar += "Hijos menores de 25 años: " + textoSiNo(valorTexto("hijosMenores25")) + "\n";
+          bloqueSituacionFamiliar += "Hijos con discapacidad: " + textoSiNo(valorTexto("hijosDiscapacidad"));
+        }
+
+        let bloqueVivienda = "";
+        bloqueVivienda += "Régimen de tenencia de la vivienda habitual: " + textoRegimenVivienda(valorTexto("regimenTenenciaVivienda")) + "\n";
+
+        if (valorTexto("regimenTenenciaVivienda") === "propia") {
+          bloqueVivienda += "Tiene hipoteca: " + textoSiNo(valorTexto("tieneHipoteca")) + "\n";
+
+          if (valorTexto("tieneHipoteca") === "si") {
+            bloqueVivienda += "Seguro de vida vinculado a la hipoteca: " + textoSiNo(valorTexto("seguroVidaHipoteca")) + "\n";
+            if (valorTexto("seguroVidaHipoteca") === "si") {
+              bloqueVivienda += "Importe pagado por seguro de vida en 2025: " + valorTexto("importeSeguroVidaHipoteca") + " €\n";
+            }
+
+            bloqueVivienda += "Seguro de hogar vinculado a la hipoteca: " + textoSiNo(valorTexto("seguroHogarHipoteca")) + "\n";
+            if (valorTexto("seguroHogarHipoteca") === "si") {
+              bloqueVivienda += "Importe pagado por seguro de hogar en 2025: " + valorTexto("importeSeguroHogarHipoteca") + " €\n";
+            }
+          }
+        } else if (valorTexto("regimenTenenciaVivienda") === "arrendada") {
+          bloqueVivienda += "Nombre y apellidos del propietario/a 1: " + valorTexto("nombrePropietario1") + "\n";
+          bloqueVivienda += "DNI/NIE del propietario/a 1: " + valorTexto("dniPropietario1") + "\n";
+
+          if (valorTexto("nombrePropietario2") || valorTexto("dniPropietario2")) {
+            bloqueVivienda += "Nombre y apellidos del propietario/a 2: " + valorTexto("nombrePropietario2") + "\n";
+            bloqueVivienda += "DNI/NIE del propietario/a 2: " + valorTexto("dniPropietario2") + "\n";
+          }
+
+          bloqueVivienda += "Importe pagado en el ejercicio 2025: " + valorTexto("importeAlquiler2025") + " €";
+        }
+
+        let bloqueDeducciones = "";
+        bloqueDeducciones += "Comunidad autónoma seleccionada: " + valorTexto("comunidadAutonoma") + "\n";
+        bloqueDeducciones += "Deducciones marcadas:\n" + deduccionesTexto;
+
+        const resumenTexto = construirResumenTexto();
+        const pdfBase64 = generarPdfBase64(resumenTexto);
+
+        const nombreLimpio = (valorTexto("nombre") || "cliente")
+          .replace(/[^\p{L}\p{N}\s_-]/gu, "")
+          .replace(/\s+/g, "_");
+
+        const nombrePdf = "Cuestionario_IRPF_2025_" + nombreLimpio + ".pdf";
+
+        const templateParams = {
+          nombre: valorTexto("nombre"),
+          tipo_documento: tipoDocumento ? tipoDocumento.toUpperCase() : "",
+          documento: documento,
+          fecha_nacimiento: formatearFecha(valorTexto("fechaNacimiento")),
+          telefono: valorTexto("telefono"),
+          email: valorTexto("email"),
+          domicilio_actual: valorTexto("domicilioActual"),
+          comunidad: valorTexto("comunidadAutonoma"),
+
+          datos_personales: bloqueDatosPersonales,
+          situacion_laboral: bloqueSituacionLaboral,
+          situacion_familiar: bloqueSituacionFamiliar,
+          vivienda: bloqueVivienda,
+          deducciones: bloqueDeducciones,
+
+          pdf_adjunto: pdfBase64,
+          pdf_nombre: nombrePdf
+        };
+
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
+
+        alert("Formulario enviado correctamente. El cuestionario se ha remitido con el PDF adjunto.");
+        btnEnviar.disabled = true;
+        btnEnviar.textContent = "Enviado";
+      } catch (error) {
+        console.error("FAILED...", error);
+        alert("Hubo un error al enviar el formulario. Revise la configuración de EmailJS, especialmente la plantilla del adjunto PDF.");
+        btnEnviar.disabled = false;
+        btnEnviar.textContent = "Enviar";
       }
-
-      let bloqueDeducciones = "";
-      bloqueDeducciones += "Comunidad autónoma seleccionada: " + valorTexto("comunidadAutonoma") + "\n";
-      bloqueDeducciones += "Deducciones marcadas:\n" + deduccionesTexto;
-
-      const templateParams = {
-        nombre: valorTexto("nombre"),
-        tipo_documento: tipoDocumento ? tipoDocumento.toUpperCase() : "",
-        documento: documento,
-        fecha_nacimiento: valorTexto("fechaNacimiento"),
-        telefono: valorTexto("telefono"),
-        email: valorTexto("email"),
-        comunidad: valorTexto("comunidadAutonoma"),
-
-        datos_personales: bloqueDatosPersonales,
-        situacion_laboral: bloqueSituacionLaboral,
-        situacion_familiar: bloqueSituacionFamiliar,
-        vivienda: bloqueVivienda,
-        deducciones: bloqueDeducciones
-      };
-
-      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
-        .then(function(response) {
-          alert("Formulario enviado correctamente. Revisaremos la información y contactaremos con el cliente.");
-          document.getElementById("btnEnviar").disabled = true;
-          console.log("SUCCESS!", response.status, response.text);
-        })
-        .catch(function(error) {
-          console.error("FAILED...", error);
-          alert("Hubo un error al enviar el formulario. Revise la configuración de EmailJS.");
-        });
     }
 
     function resetearFormularioVisual() {
@@ -1006,6 +1103,7 @@
       const btnEnviar = document.getElementById("btnEnviar");
       btnEnviar.style.display = "none";
       btnEnviar.disabled = false;
+      btnEnviar.textContent = "Enviar";
 
       actualizarCamposDocumento();
       renderizarDeducciones();
